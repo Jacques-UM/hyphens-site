@@ -3,26 +3,24 @@
 .missions-page .mis-intro { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:calc(100svh - var(--ui-header-height)); padding-block:var(--ui-space-9); background:var(--hy-encre); color:var(--hy-beige); }
 .missions-page .mis-intro::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,color-mix(in srgb,var(--hy-encre) 94%,transparent),color-mix(in srgb,var(--hy-encre) 80%,transparent) 48%,color-mix(in srgb,var(--hy-encre) 18%,transparent)); }
 .missions-page .mis-intro::after { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:var(--hy-beige); opacity:.04; mask:url('assets/grain-texture.svg') repeat; mask-size:192px; }
-.missions-page .mis-intro-copy { position:relative; z-index:2; width:min(100%,48rem); }
+.missions-page .mis-intro-copy { position:relative; z-index:2; width:min(100%,52rem); }
 .missions-page .mis-intro-copy > .section-label { margin:0 0 var(--ui-space-6); }
-.missions-page .mis-intro-layout { display:block; }
 .missions-page .mis-intro h1 { font-size:var(--ui-type-display); line-height:var(--ui-leading-title); letter-spacing:-.045em; margin:0; color:var(--hy-beige); }
-.missions-page .mis-intro-aside { margin-top:var(--ui-space-6); max-width:42ch; padding:0; background:none; }
-.missions-page .mis-lead { font-size:var(--ui-type-lead); line-height:1.4; margin:0; }
-.missions-page .mis-intro-aside p + p { margin-top:var(--ui-space-4); color:var(--hy-beige); font-size:var(--ui-type-body); line-height:var(--ui-leading-body); }
-.missions-page .mis-intro-aside .text-link { margin-top:var(--ui-space-5); color:var(--hy-beige); border-color:var(--hy-beige); }
-.missions-page .mis-intro-aside .text-link:is(:hover,:focus-visible) { color:var(--hy-corail); border-color:var(--hy-corail); }
+.missions-page .mis-lead { max-width:42ch; margin-top:var(--ui-space-6); font-size:var(--ui-type-lead); line-height:1.4; }
+.missions-page .mis-intro-text { margin-top:var(--ui-space-4); max-width:42ch; font-size:var(--ui-type-body); line-height:var(--ui-leading-body); }
+.missions-page .mis-intro-copy .text-link { margin-top:var(--ui-space-5); color:var(--hy-beige); border-color:var(--hy-beige); }
+.missions-page .mis-intro-copy .text-link:is(:hover,:focus-visible) { color:var(--hy-corail); border-color:var(--hy-corail); }
 .missions-page .mis-hero-media { position:absolute; z-index:-2; inset:0; margin:0; }
 .missions-page .mis-hero-media img { width:100%; height:100%; object-fit:cover; object-position:65% 52%; }
 .missions-page .mis-hero-mark { position:absolute; z-index:1; right:var(--site-gutter); bottom:var(--ui-space-5); font-size:clamp(140px,24vw,360px); opacity:.18; pointer-events:none; }
-.missions-page .mis-index { position:sticky; top:0; z-index:3; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ui-space-3); padding-block:var(--ui-space-3); background:var(--hy-beige); border-block:1px solid color-mix(in srgb,var(--hy-violine) 18%,transparent); }
+.missions-page .mis-index { position:sticky; top:0; z-index:3; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--ui-space-3); padding-block:var(--ui-space-3); background:var(--hy-beige); border-block:1px solid color-mix(in srgb,var(--hy-violine) 18%,transparent); }
 .missions-page .mis-index a { display:flex; align-items:center; gap:var(--ui-space-3); padding:var(--ui-space-3) var(--ui-space-4); min-height:60px; border-radius:var(--ui-radius-card); font-size:var(--ui-type-label); line-height:1.3; color:var(--hy-violine); transition:background var(--ui-duration-base),color var(--ui-duration-base); }
 .missions-page .mis-index a hyphens-icon { flex:0 0 auto; font-size:36px; --hy-icon-accent:var(--hy-orange); }
 .missions-page .mis-index a > span:last-child { margin-left:auto; font-size:20px; }
 .missions-page .mis-index a:is(:hover,:focus-visible,[aria-current]) { background:var(--hy-violine); color:var(--hy-beige); }
 .missions-page .mis-list { display:grid; gap:var(--ui-space-6); padding-block:var(--ui-section-space); }
 .missions-page .mis-item { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:var(--ui-space-7); align-items:stretch; padding:var(--ui-card-padding); border:1px solid color-mix(in srgb,var(--hy-violine) 18%,transparent); border-radius:var(--ui-radius-card); scroll-margin-top:120px; background:color-mix(in srgb,var(--hy-corail) 7%,var(--hy-beige)); }
-.missions-page .mis-item:nth-child(2) { background:var(--hy-violine); color:var(--hy-beige); }
+.missions-page #opc { background:var(--hy-violine); color:var(--hy-beige); }
 .missions-page .mis-item-head { position:absolute; left:var(--ui-space-4); bottom:var(--ui-space-4); display:inline-flex; align-items:center; gap:var(--ui-space-3); padding:var(--ui-space-3) var(--ui-space-4); background:var(--hy-beige); color:var(--hy-violine); border-radius:var(--ui-radius-card); }
 .missions-page .mis-item-head hyphens-icon { font-size:44px; color:var(--hy-violine); --hy-icon-accent:var(--hy-orange); }
 .missions-page .mis-item-label { font-size:var(--ui-type-label); color:var(--hy-violine); }
@@ -33,15 +31,16 @@
 .missions-page .mis-item-body ul { list-style:none; padding:0; margin:var(--ui-space-6) 0; display:grid; gap:var(--ui-space-3); }
 .missions-page .mis-item-body li { display:flex; align-items:baseline; gap:var(--ui-space-3); font-size:var(--ui-type-body); }
 .missions-page .mis-item-body li::before { content:''; flex:0 0 8px; height:8px; border-radius:50%; background:var(--hy-orange); }
-.missions-page .mis-item:nth-child(2) h2 { color:var(--hy-beige); }
+.missions-page #opc h2 { color:var(--hy-beige); }
 @media(max-width:1000px) {
  .missions-page .mis-item { gap:var(--ui-space-6); grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+ .missions-page .mis-index { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); }
  .missions-page .mis-index a { padding-inline:var(--ui-space-3); }
 }
 @media(max-width:767px) {
  .missions-page .mis-intro { padding-block:var(--ui-space-7); }
  .missions-page .mis-intro::before { background:color-mix(in srgb,var(--hy-encre) 78%,transparent); }
- .missions-page .mis-intro h1 { max-width:none; }
+ .missions-page .mis-hero-mark { font-size:clamp(100px,32vw,220px); }
  .missions-page .mis-index { position:relative; grid-template-columns:1fr; gap:var(--ui-space-1); }
  .missions-page .mis-index a { min-height:52px; }
  .missions-page .mis-item { grid-template-columns:1fr; gap:var(--ui-space-5); scroll-margin-top:24px; }
@@ -53,7 +52,6 @@
  .missions-page .mis-index a { transition:none; }
 }
 .missions-page .mis-intro h1 { max-width:none; }
-.missions-page .mis-intro-aside { padding:0; background:none; }
 .missions-page .mis-index a span { color:inherit; }
 .missions-page .mis-index a[aria-current] { color:var(--hy-beige); background:var(--hy-encre); }
 .missions-page .mis-index a hyphens-icon { color:inherit; }
@@ -68,7 +66,7 @@
  .missions-page .mis-item-visual { min-height:0; aspect-ratio:1.5; }
 }
 
-/* Finition : trois chapitres, plutôt que trois grandes cartes identiques. */
+/* Mise en page des chapitres. */
 .missions-page .mis-list { gap:var(--ui-section-space); }
 .missions-page .mis-item { border:0; background:transparent; padding:0; gap:var(--ui-space-8); align-items:center; }
 .missions-page .mis-item-visual { min-height:440px; }
@@ -95,31 +93,8 @@
  .missions-page .mis-item-body { padding-block:0; }
 }
 
-/* ===== Polissage du 18 novembre 2026 : hero composé, sommaire, chapitres ===== */
-/* Hero : titre à gauche, sommaire des trois missions sur photo à droite, dès le premier écran. */
-.missions-page .mis-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:var(--ui-space-9); align-items:center; background:linear-gradient(135deg,var(--hy-encre),color-mix(in srgb,var(--hy-violine) 55%,var(--hy-encre))); }
-.missions-page .mis-intro::before { background:radial-gradient(60% 70% at 85% 20%,color-mix(in srgb,var(--hy-orange) 14%,transparent),transparent 70%); }
-.missions-page .mis-intro-copy { width:auto; max-width:34rem; }
-.missions-page .mis-intro-copy .mis-lead { margin-top:var(--ui-space-6); font-size:var(--ui-type-lead); line-height:1.4; }
-.missions-page .mis-intro-text { margin-top:var(--ui-space-4); max-width:42ch; font-size:var(--ui-type-body); line-height:var(--ui-leading-body); }
-.missions-page .mis-intro-copy .text-link { margin-top:var(--ui-space-5); color:var(--hy-beige); border-color:var(--hy-beige); }
-.missions-page .mis-intro-copy .text-link:is(:hover,:focus-visible) { color:var(--hy-corail); border-color:var(--hy-corail); }
-.missions-page .mis-summary { position:relative; z-index:2; display:grid; border-radius:var(--ui-radius-image); overflow:hidden; background:var(--hy-beige); color:var(--hy-violine); box-shadow:0 1.5rem 3rem color-mix(in srgb,var(--hy-encre) 40%,transparent); }
-.missions-page .mis-summary-media { margin:0; aspect-ratio:2.1; overflow:hidden; }
-.missions-page .mis-summary-media img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; transition:transform 1.2s var(--ui-ease); }
-.missions-page .mis-summary:hover .mis-summary-media img { transform:scale(1.04); }
-.missions-page .mis-summary-list { list-style:none; margin:0; padding:0; }
-.missions-page .mis-summary-list li + li { border-top:1px solid color-mix(in srgb,var(--hy-violine) 16%,transparent); }
-.missions-page .mis-summary-list a { position:relative; display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:var(--ui-space-4); padding:var(--ui-space-4) var(--ui-space-5); color:inherit; transition:background var(--ui-duration-base),color var(--ui-duration-base),padding var(--ui-duration-base) var(--ui-ease); }
-.missions-page .mis-summary-list a:is(:hover,:focus-visible) { background:var(--hy-violine); color:var(--hy-beige); padding-left:var(--ui-space-6); }
-.missions-page .mis-num { font-size:var(--ui-type-label); letter-spacing:.08em; color:var(--hy-orange); font-variant-numeric:tabular-nums; }
-.missions-page .mis-summary-title { font-size:var(--ui-type-body); line-height:1.25; font-weight:500; }
-.missions-page .mis-summary-verb { font-size:var(--ui-type-label); opacity:.75; }
-.missions-page .mis-arrow { transition:transform var(--ui-duration-base) var(--ui-ease); }
-.missions-page .mis-summary-list a:is(:hover,:focus-visible) .mis-arrow { transform:translate(3px,3px); }
-
 /* Sommaire collant avec progression de lecture. */
-.missions-page .mis-index { padding-bottom:calc(var(--ui-space-3) + 3px); }
+.missions-page .mis-index { scroll-margin-top:var(--ui-header-offset,0px); padding-bottom:calc(var(--ui-space-3) + 3px); }
 .missions-page .mis-progress { position:absolute; left:0; right:0; bottom:0; height:3px; background:color-mix(in srgb,var(--hy-violine) 12%,transparent); }
 .missions-page .mis-progress::after { content:''; position:absolute; inset:0; background:var(--hy-orange); transform-origin:left center; transform:scaleX(var(--mis-progress,0)); }
 .missions-page .mis-index a[aria-current] hyphens-icon { --hy-icon-accent:var(--hy-corail); }
@@ -157,18 +132,10 @@
  .mis-js .mis-reveal.is-in .mis-item-body > :nth-child(6) { transition-delay:310ms; }
 }
 @media(prefers-reduced-motion:reduce) {
- .missions-page .mis-summary-media img,.missions-page .mis-item-visual img,.missions-page .mis-summary-list a,.missions-page .mis-arrow,.missions-page .mis-axes li { transition:none; }
- .missions-page .mis-summary:hover .mis-summary-media img,.missions-page .mis-item:hover .mis-item-visual img { transform:none; }
-}
-@media(max-width:1000px) {
- .missions-page .mis-intro { grid-template-columns:1fr; gap:var(--ui-space-7); }
- .missions-page .mis-intro-copy { max-width:40rem; }
- .missions-page .mis-hero-mark { top:var(--ui-space-6); bottom:auto; }
+ .missions-page .mis-item-visual img,.missions-page .mis-axes li { transition:none; }
+ .missions-page .mis-item:hover .mis-item-visual img { transform:none; }
 }
 @media(max-width:767px) {
- .missions-page .mis-summary-list a { grid-template-columns:auto minmax(0,1fr) auto; padding-inline:var(--ui-space-4); }
- .missions-page .mis-summary-verb { display:none; }
- .missions-page .mis-summary-media { aspect-ratio:2.4; }
  .missions-page .mis-progress { display:none; }
  .missions-page .mis-index { padding-bottom:var(--ui-space-3); }
 }

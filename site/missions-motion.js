@@ -41,7 +41,7 @@
     if (motionPreference.matches) return;
     const duration = parseFloat(tokens.getPropertyValue('--ui-duration-reveal')) || 560;
     const easing = tokens.getPropertyValue('--ui-ease').trim() || 'cubic-bezier(.22,1,.36,1)';
-    const targets = new Set(document.querySelectorAll('.mis-intro-copy > *, .mis-summary'));
+    const targets = document.querySelectorAll('.mis-intro-copy > *');
     let index = 0;
     targets.forEach(target => {
       if (typeof target.animate !== 'function') return;
