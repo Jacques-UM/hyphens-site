@@ -15,13 +15,13 @@
   <link rel="stylesheet" href="../brand/tokens/hyphens-ui.css?v=20261123-2">
   <link rel="stylesheet" href="home-ui.css?v=20261123-2">
   <link rel="stylesheet" href="home-contact.css?v=20261123-2">
-  <link rel="stylesheet" href="equipe-motion.css?v=20261123-2">
+  <link rel="stylesheet" href="equipe-motion.css?v=20261201-equipe-1">
   <link rel="stylesheet" href="interaction-polish.css?v=20261123-2">
   <link rel="stylesheet" href="brand-intro.css?v=20261123-2">
   <script src="../brand/tokens/hyphens-palettes.js?v=20261123-2"></script>
   <script src="../brand/hyphens-brand.js?v=20261123-2"></script>
   <script src="app.js?v=20261123-2" defer></script>
-  <script src="equipe-motion.js?v=20261123-2" defer></script>
+  <script src="equipe-motion.js?v=20261201-equipe-1" defer></script>
   <script src="interaction-polish.js?v=20261123-2" defer></script>
 </head>
 <body class="home-motion team-page">
@@ -52,22 +52,22 @@
     <section id="equipe" class="people-section page-gutter" aria-labelledby="people-title">
       <div class="people-heading"><p class="section-label"><span class="hyphen" aria-hidden="true"></span> Les visages derrière le lien</p><h2 id="people-title">Un engagement commun.</h2></div>
       <div class="people-grid">
-        <button class="people-card" type="button" data-member="1" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil du membre 1, nom à renseigner" disabled>
-          <span class="people-photo"><hyphens-mark aria-hidden="true"></hyphens-mark><span>Portrait à ajouter</span></span>
-          <span class="people-card-copy"><span class="people-name">Nom à renseigner</span><span class="people-card-action">Découvrir le profil <span class="people-plus" aria-hidden="true"></span></span></span>
+        <button class="people-card" type="button" data-member="thomas-brudnicki" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil de Thomas Brudnicki" disabled>
+          <span class="people-photo"><img src="assets/photos/thomas-brudnicki.webp" width="800" height="1115" alt="" loading="lazy" decoding="async"></span>
+          <span class="people-card-copy"><span class="people-name">Thomas Brudnicki</span><span class="people-plus" aria-hidden="true"></span></span>
         </button>
-        <button class="people-card" type="button" data-member="2" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil du membre 2, nom à renseigner" disabled>
-          <span class="people-photo"><hyphens-mark aria-hidden="true"></hyphens-mark><span>Portrait à ajouter</span></span>
-          <span class="people-card-copy"><span class="people-name">Nom à renseigner</span><span class="people-card-action">Découvrir le profil <span class="people-plus" aria-hidden="true"></span></span></span>
+        <button class="people-card" type="button" data-member="valerie-phung" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil de Valérie Phung" disabled>
+          <span class="people-photo"><img src="assets/photos/valerie-phung.jpg" width="800" height="1115" alt="" loading="lazy" decoding="async"></span>
+          <span class="people-card-copy"><span class="people-name">Valérie Phung</span><span class="people-plus" aria-hidden="true"></span></span>
         </button>
-        <button class="people-card" type="button" data-member="3" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil du membre 3, nom à renseigner" disabled>
-          <span class="people-photo"><hyphens-mark aria-hidden="true"></hyphens-mark><span>Portrait à ajouter</span></span>
-          <span class="people-card-copy"><span class="people-name">Nom à renseigner</span><span class="people-card-action">Découvrir le profil <span class="people-plus" aria-hidden="true"></span></span></span>
+        <button class="people-card" type="button" data-member="elisa-charamel" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil d’Elisa Charamel" disabled>
+          <span class="people-photo"><img src="assets/photos/elisa-charamel.webp" width="800" height="1115" alt="" loading="lazy" decoding="async"></span>
+          <span class="people-card-copy"><span class="people-name">Elisa Charamel</span><span class="people-plus" aria-hidden="true"></span></span>
         </button>
-        <button class="people-card" type="button" data-member="4" aria-haspopup="dialog" aria-controls="member-dialog" aria-expanded="false" aria-label="Découvrir le profil du membre 4, nom à renseigner" disabled>
-          <span class="people-photo"><hyphens-mark aria-hidden="true"></hyphens-mark><span>Portrait à ajouter</span></span>
-          <span class="people-card-copy"><span class="people-name">Nom à renseigner</span><span class="people-card-action">Découvrir le profil <span class="people-plus" aria-hidden="true"></span></span></span>
-        </button>
+        <div class="people-card">
+          <span class="people-photo" aria-hidden="true"><hyphens-mark></hyphens-mark></span>
+          <span class="people-card-copy"><span class="people-name">Jérôme Flauto</span></span>
+        </div>
       </div><noscript><p>Activez JavaScript pour ouvrir les fiches de présentation.</p></noscript>
     </section>
     <section class="team-dialogue page-gutter" data-tone="fonce" aria-labelledby="team-dialogue-title">
@@ -114,7 +114,17 @@
       <button class="member-close" type="button" data-close-member aria-label="Fermer la fiche"><svg class="member-close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       <div class="member-sheet-scroll">
       <div class="member-portrait"><hyphens-mark aria-hidden="true"></hyphens-mark><span id="member-photo-label">Portrait à ajouter</span></div>
-      <div class="member-content"><p class="section-label">L’équipe HYPHENS</p><h2 id="member-name">Nom à renseigner</h2><p id="member-function">Fonction à renseigner</p><p id="member-intro">La présentation de cette personne sera ajoutée ici.</p><div class="member-detail"><h3>Parcours</h3><p id="member-career">À renseigner</p></div><div class="member-detail"><h3>Expertises</h3><p id="member-expertise">À renseigner</p></div></div>
+      <div class="member-content">
+        <p class="section-label">L’équipe HYPHENS</p>
+        <h2 id="member-name">Nom à renseigner</h2>
+        <p id="member-function">Fonction à renseigner</p>
+        <p id="member-intro">La présentation de cette personne sera ajoutée ici.</p>
+        <div class="member-detail"><h3>Parcours</h3><p id="member-career">À renseigner</p></div>
+        <section class="member-detail member-projects" aria-labelledby="member-projects-title" hidden>
+          <h3 id="member-projects-title">Références de projets</h3>
+          <ul role="list"></ul>
+        </section>
+      </div>
       </div>
     </div>
   </dialog>
