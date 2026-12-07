@@ -22,13 +22,13 @@
 .home-motion .home-role-figure { position: relative; width: 100%; align-self: stretch; margin: 0; min-width: 0; overflow: hidden; }
 .home-motion .home-role-image { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 80px); object-fit: cover; object-position: 52% center; will-change: transform; }
 .home-motion .home-role-figure figcaption { position: absolute; right: var(--ui-space-4); bottom: var(--ui-space-4); max-width: calc(100% - 32px); background: var(--hy-beige); color: var(--hy-violine); padding: var(--ui-space-2) var(--ui-space-3); font-size: var(--ui-type-caption); line-height: 1.5; }
-.home-motion .home-services { position: relative; isolation: isolate; overflow: hidden; background: var(--hy-violine); color: var(--hy-beige); padding-block: var(--ui-compact-space); scroll-margin-top: var(--ui-header-compact); }
-.home-motion .home-services > * { position: relative; z-index: 1; max-width: var(--ui-content-width); margin-inline: auto; }
+.home-motion .home-services { position: relative; isolation: isolate; overflow: hidden; background: var(--hy-violine); color: var(--hy-beige); padding-block: var(--ui-section-space); scroll-margin-top: var(--ui-header-compact); }
+.home-motion .home-services > * { position: relative; z-index: 1; }
 .home-motion .home-services::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--hy-beige); opacity: .1; mask: url('../brand/logo/charte-2026/motif.svg') 0 0 / clamp(360px, 40vw, 520px) auto repeat; }
 .home-motion .home-services::after { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: var(--hy-beige); opacity: .07; mask: url('assets/grain-texture.svg') repeat; mask-size: 192px 192px; }
 .home-motion .home-services-heading h2 { color: var(--hy-beige); font-size: var(--ui-type-section); line-height: var(--ui-leading-title); letter-spacing: -.035em; margin-top: var(--ui-space-3); }
 .home-motion .home-services-heading > p:last-child { max-width: 38ch; font-size: var(--ui-type-lead); line-height: 1.45; margin-top: var(--ui-space-3); }
-.home-motion .home-services-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ui-space-4); margin-top: var(--ui-space-5); }
+.home-motion .home-services-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ui-space-4); margin-top: var(--ui-content-gap); }
 .home-motion .home-service { min-width: 0; padding: var(--ui-space-4) var(--ui-space-5); background: var(--hy-beige); color: var(--hy-encre); border-radius: var(--ui-radius-card); }
 .home-motion .home-service-overview { display: flex; flex-direction: column; }
 .home-motion .home-service h3 { color: var(--hy-violine); font-size: clamp(1.25rem, 1.1rem + .45vw, 1.625rem); line-height: var(--ui-leading-card); letter-spacing: -.025em; overflow-wrap: break-word; }
