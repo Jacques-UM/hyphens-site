@@ -28,8 +28,10 @@
   const approachVisual = approach.querySelector('.home-approach-visual');
   const missionSheet = document.querySelector('#mission-sheet');
   if (typeof missionSheet?.showModal === 'function') {
+    const sheetIcon = missionSheet.querySelector('hyphens-icon');
     const sheetTitle = missionSheet.querySelector('h2');
     const sheetBody = missionSheet.querySelector('.home-mission-sheet-body');
+    const sheetContent = missionSheet.querySelector('.home-mission-sheet-content');
     const closeButton = missionSheet.querySelector('.home-mission-sheet-close');
     let trigger;
     let pointerOnBackdrop = false;
@@ -42,10 +44,11 @@
       button.hidden = false;
       button.addEventListener('click', () => {
         trigger = button;
+        sheetIcon.setAttribute('name', card.dataset.icon);
         sheetTitle.textContent = card.querySelector('h3').textContent;
         sheetBody.replaceChildren(details.firstElementChild.cloneNode(true));
         missionSheet.showModal();
-        missionSheet.scrollTop = 0;
+        sheetContent.scrollTop = 0;
       });
     });
 

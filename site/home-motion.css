@@ -57,6 +57,7 @@ html:has(body.home-motion) { scrollbar-gutter: stable; }
 .home-motion .home-mission-sheet {
   --sheet-inset: clamp(1rem, 3vw, 2rem);
   --sheet-entry: 1.25rem 0;
+  --sheet-padding: clamp(1.25rem, min(5vw, 6dvh), 2.5rem);
   position: fixed;
   inset: 0 var(--sheet-inset) 0 auto;
   margin: auto 0;
@@ -64,6 +65,7 @@ html:has(body.home-motion) { scrollbar-gutter: stable; }
   height: fit-content;
   max-height: calc(100dvh - 2 * var(--sheet-inset));
   padding: 0;
+  overflow: hidden;
   border: 0;
   background: var(--hy-beige);
   color: var(--hy-encre);
@@ -89,8 +91,32 @@ html:has(body.home-motion) { scrollbar-gutter: stable; }
   .home-motion .home-mission-sheet[open] { opacity: 0; translate: var(--sheet-entry); }
   .home-motion .home-mission-sheet[open]::backdrop { background-color: transparent; }
 }
-.home-motion .home-mission-sheet-inner { padding: clamp(1.5rem, 5vw, 2.5rem); }
-.home-motion .home-mission-sheet-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--ui-space-4); }
+.home-motion .home-mission-sheet-inner { display: flex; flex-direction: column; max-height: inherit; }
+.home-motion .home-mission-sheet-tools {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ui-space-3);
+  padding: var(--sheet-padding) var(--sheet-padding) var(--ui-space-3);
+}
+.home-motion .home-mission-sheet-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: var(--ui-radius-control);
+  background: color-mix(in srgb, var(--hy-corail) 22%, var(--hy-beige));
+  --hy-logo-exterieur: var(--hy-violine);
+  --hy-icon-accent: var(--hy-violine);
+  font-size: 1.75rem;
+}
+.home-motion .home-mission-sheet-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ui-space-1) var(--sheet-padding) var(--sheet-padding);
+}
 .home-motion .home-mission-sheet h2 {
   margin: 0;
   color: var(--hy-violine);
