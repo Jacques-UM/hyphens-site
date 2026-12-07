@@ -35,13 +35,11 @@
 .home-motion .home-service-summary { margin-block: var(--ui-space-2) var(--ui-space-3); font-size: var(--ui-type-action); line-height: 1.45; }
 .home-motion .home-service-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-3); min-height: 44px; padding: var(--ui-space-2) 0 0; margin-top: auto; border: 0; border-top: 1px solid color-mix(in srgb, var(--hy-violine) 25%, transparent); background: transparent; color: var(--hy-violine); font-size: var(--ui-type-action); text-align: start; cursor: pointer; }
 .home-motion .home-service-toggle:hover .home-service-toggle-label { text-decoration: underline; text-underline-offset: .2em; }
-.home-motion .home-service-toggle-icon { position: relative; width: 18px; height: 18px; flex: 0 0 18px; }
-.home-motion .home-service-toggle-icon::before,.home-motion .home-service-toggle-icon::after { content: ''; position: absolute; top: 8px; left: 1px; width: 16px; height: 2px; border-radius: 1px; background: currentColor; }
-.home-motion .home-service-toggle-icon::after { transform: rotate(90deg); transition: transform var(--ui-duration-base) var(--ui-ease), opacity var(--ui-duration-base) var(--ui-ease); }
-.home-motion .home-service-toggle[aria-expanded="true"] .home-service-toggle-icon::after { transform: rotate(0); opacity: 0; }
+.home-motion .home-service-toggle-icon { font-size: 1.25rem; line-height: 1; transition: translate var(--ui-duration-base) var(--ui-ease); }
+.home-motion .home-service-toggle:is(:hover, :focus-visible) .home-service-toggle-icon { translate: 3px 0; }
 .home-motion .home-service-more-inner { padding-top: var(--ui-space-2); font-size: var(--ui-type-action); line-height: var(--ui-leading-body); }
 .home-motion .home-service-more ul { margin-block: var(--ui-space-2) var(--ui-space-3); padding-inline-start: var(--ui-space-4); }
-.home-motion .home-service .home-service-link { gap: var(--ui-space-2); }
+.home-motion .home-service-link { gap: var(--ui-space-2); }
 @media (min-width: 640px) {
  .home-motion .home-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
  .home-motion .home-service-overview:has(.home-service-toggle:not([hidden])) { min-height: 8.5rem; }
@@ -54,6 +52,88 @@
  .home-motion .home-services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
  .home-motion .home-service-overview:has(.home-service-toggle:not([hidden])) { min-height: 12.25rem; }
  .home-motion .home-service-overview:has(.home-service-toggle:not([hidden])) h3 { min-height: 2lh; }
+}
+html:has(body.home-motion) { scrollbar-gutter: stable; }
+.home-motion .home-mission-sheet {
+  --sheet-inset: clamp(1rem, 3vw, 2rem);
+  --sheet-entry: 1.25rem 0;
+  position: fixed;
+  inset: 0 var(--sheet-inset) 0 auto;
+  margin: auto 0;
+  width: min(30rem, calc(100% - 2 * var(--sheet-inset)));
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--sheet-inset));
+  padding: 0;
+  border: 0;
+  background: var(--hy-beige);
+  color: var(--hy-encre);
+  box-shadow: var(--ui-shadow-raised);
+  opacity: 0;
+  translate: var(--sheet-entry);
+  transition:
+    opacity var(--ui-duration-base) ease,
+    translate var(--ui-duration-base) var(--ui-ease),
+    display var(--ui-duration-base) allow-discrete,
+    overlay var(--ui-duration-base) allow-discrete;
+}
+.home-motion .home-mission-sheet[open] { opacity: 1; translate: 0 0; }
+.home-motion .home-mission-sheet::backdrop {
+  background: transparent;
+  transition:
+    background-color var(--ui-duration-base) ease,
+    display var(--ui-duration-base) allow-discrete,
+    overlay var(--ui-duration-base) allow-discrete;
+}
+.home-motion .home-mission-sheet[open]::backdrop { background-color: color-mix(in srgb, var(--hy-encre) 32%, transparent); }
+@starting-style {
+  .home-motion .home-mission-sheet[open] { opacity: 0; translate: var(--sheet-entry); }
+  .home-motion .home-mission-sheet[open]::backdrop { background-color: transparent; }
+}
+.home-motion .home-mission-sheet-inner { padding: clamp(1.5rem, 5vw, 2.5rem); }
+.home-motion .home-mission-sheet-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--ui-space-4); }
+.home-motion .home-mission-sheet h2 {
+  margin: 0;
+  color: var(--hy-violine);
+  font-size: var(--ui-type-card);
+  overflow-wrap: break-word;
+}
+.home-motion .home-mission-sheet-close {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: var(--ui-radius-control);
+  color: var(--hy-violine);
+  background: transparent;
+}
+.home-motion .home-mission-sheet-close:hover { background: var(--hy-violine); color: var(--hy-beige); }
+.home-motion .home-mission-sheet-close::before,.home-motion .home-mission-sheet-close::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.home-motion .home-mission-sheet-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.home-motion .home-mission-sheet-body {
+  margin-top: var(--ui-space-5);
+  padding-top: var(--ui-space-3);
+  border-top: 1px solid color-mix(in srgb, var(--hy-violine) 25%, transparent);
+}
+.home-motion .home-mission-sheet-body .home-service-more-inner { font-size: var(--ui-type-body); }
+.home-motion .home-mission-sheet-body ul { margin-block: var(--ui-space-4) var(--ui-space-5); }
+@media (max-width: 639px) {
+  .home-motion .home-mission-sheet {
+    --sheet-inset: var(--ui-space-3);
+    --sheet-entry: 0 1rem;
+    inset: auto var(--sheet-inset) max(var(--sheet-inset), env(safe-area-inset-bottom)) var(--sheet-inset);
+    width: auto;
+    margin: 0;
+    max-height: calc(100dvh - max(var(--sheet-inset), env(safe-area-inset-bottom)) - var(--sheet-inset));
+  }
 }
 .home-motion .home-approach { position: relative; isolation: isolate; padding-block: var(--ui-section-space); }
 .home-motion .home-approach-heading { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--ui-space-5); }
@@ -118,7 +198,8 @@
  .home-motion .home-hero { padding-block: var(--ui-space-9) var(--ui-space-11); }
 }
 @media (prefers-reduced-motion: reduce) {
- .home-motion .home-service-toggle-icon::after { transition: none; }
+ .home-motion .home-mission-sheet,.home-motion .home-mission-sheet::backdrop,.home-motion .home-service-toggle-icon { transition: none; }
+ .home-motion .home-service-toggle:is(:hover, :focus-visible) .home-service-toggle-icon { translate: none; }
  .home-motion .home-step,.home-motion .home-approach-visual { transition: none; }
  .home-motion .home-step[data-active] > hyphens-icon { transform: none; }
 }

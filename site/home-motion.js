@@ -1,9 +1,6 @@
 (() => {
   'use strict';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const ui = getComputedStyle(document.documentElement);
-  const uiDuration = (token, fallback) => parseFloat(ui.getPropertyValue(token)) || fallback;
-  const easing = ui.getPropertyValue('--ui-ease').trim() || 'cubic-bezier(.22,1,.36,1)';
   const root = document.documentElement;
   const hero = document.querySelector('.home-hero');
   const heroCopy = document.querySelector('.home-hero-copy');
@@ -29,49 +26,40 @@
   const roleImage = document.querySelector('.home-role-image');
   const approach = document.querySelector('.home-approach-layout');
   const approachVisual = approach.querySelector('.home-approach-visual');
-  // Sans JavaScript les volets restent ouverts et les boutons sont masqués.
-  const disclosures = [...document.querySelectorAll('.home-service-toggle')].map(button => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const state = { open: false, animation: null };
-    panel.hidden = true;
-    button.hidden = false;
-    button.setAttribute('aria-expanded', 'false');
-    const label = button.querySelector('.home-service-toggle-label');
-    label.textContent = 'Voir plus';
-    function settle() {
-      state.animation = null;
-      panel.hidden = !state.open;
-      panel.inert = !state.open;
-    }
-    state.settle = settle;
-    state.setOpen = open => {
-      if (state.open === open) return;
-      const start = panel.hidden ? 0 : panel.getBoundingClientRect().height;
-      const startOpacity = panel.hidden ? 0 : Number(getComputedStyle(panel).opacity);
-      const previous = state.animation;
-      state.animation = null;
-      previous?.cancel();
-      state.open = open;
-      button.setAttribute('aria-expanded', String(state.open));
-      label.textContent = state.open ? 'Voir moins' : 'Voir plus';
-      panel.hidden = false;
-      panel.inert = !state.open;
-      const end = state.open ? panel.scrollHeight : 0;
-      if (motion.matches || typeof panel.animate !== 'function' || Math.abs(start - end) < 1) { settle(); return; }
-      const animation = panel.animate([
-        { height: start + 'px', opacity: startOpacity, overflow: 'clip' },
-        { height: end + 'px', opacity: state.open ? 1 : 0, overflow: 'clip' }
-      ], { duration: uiDuration('--ui-duration-base', 240), easing });
-      state.animation = animation;
-      animation.finished.then(() => { if (state.animation === animation) settle(); }, () => {});
-    };
-    button.addEventListener('click', () => {
-      const open = !state.open;
-      disclosures.forEach(disclosure => { if (disclosure !== state) disclosure.setOpen(false); });
-      state.setOpen(open);
+  const missionSheet = document.querySelector('#mission-sheet');
+  if (typeof missionSheet?.showModal === 'function') {
+    const sheetTitle = missionSheet.querySelector('h2');
+    const sheetBody = missionSheet.querySelector('.home-mission-sheet-body');
+    const closeButton = missionSheet.querySelector('.home-mission-sheet-close');
+    let trigger;
+    let pointerOnBackdrop = false;
+
+    // Sans dialogue natif, les détails et les liens restent disponibles dans les cartes.
+    document.querySelectorAll('.home-service').forEach(card => {
+      const button = card.querySelector('.home-service-toggle');
+      const details = card.querySelector('.home-service-more');
+      details.hidden = true;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        trigger = button;
+        sheetTitle.textContent = card.querySelector('h3').textContent;
+        sheetBody.replaceChildren(details.firstElementChild.cloneNode(true));
+        missionSheet.showModal();
+        missionSheet.scrollTop = 0;
+      });
     });
-    return state;
-  });
+
+    closeButton.addEventListener('click', () => missionSheet.close());
+    missionSheet.addEventListener('pointerdown', event => { pointerOnBackdrop = event.target === missionSheet; });
+    missionSheet.addEventListener('click', event => {
+      if (pointerOnBackdrop && event.target === missionSheet) missionSheet.close();
+      pointerOnBackdrop = false;
+    });
+    missionSheet.addEventListener('close', () => {
+      pointerOnBackdrop = false;
+      if (!missionSheet.open) trigger?.focus({ preventScroll: true });
+    });
+  }
   let frame = 0;
   let revealObserver;
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -110,7 +98,6 @@
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
   function configureMotion() {
-    disclosures.forEach(state => { if (state.animation) { const active = state.animation; state.animation = null; active.cancel(); state.settle(); } });
     if (revealObserver) revealObserver.disconnect();
     // Sans IntersectionObserver ou avec réduction des mouvements, tout reste affiché.
     if (motion.matches || !('IntersectionObserver' in window)) {
