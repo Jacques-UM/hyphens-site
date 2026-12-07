@@ -26,43 +26,6 @@
   const roleImage = document.querySelector('.home-role-image');
   const approach = document.querySelector('.home-approach-layout');
   const approachVisual = approach.querySelector('.home-approach-visual');
-  const missionSheet = document.querySelector('#mission-sheet');
-  if (typeof missionSheet?.showModal === 'function') {
-    const sheetIcon = missionSheet.querySelector('hyphens-icon');
-    const sheetTitle = missionSheet.querySelector('h2');
-    const sheetBody = missionSheet.querySelector('.home-mission-sheet-body');
-    const sheetContent = missionSheet.querySelector('.home-mission-sheet-content');
-    const closeButton = missionSheet.querySelector('.home-mission-sheet-close');
-    let trigger;
-    let pointerOnBackdrop = false;
-
-    // Sans dialogue natif, les détails et les liens restent disponibles dans les cartes.
-    document.querySelectorAll('.home-service').forEach(card => {
-      const button = card.querySelector('.home-service-toggle');
-      const details = card.querySelector('.home-service-more');
-      details.hidden = true;
-      button.hidden = false;
-      button.addEventListener('click', () => {
-        trigger = button;
-        sheetIcon.setAttribute('name', card.dataset.icon);
-        sheetTitle.textContent = card.querySelector('h3').textContent;
-        sheetBody.replaceChildren(details.firstElementChild.cloneNode(true));
-        missionSheet.showModal();
-        sheetContent.scrollTop = 0;
-      });
-    });
-
-    closeButton.addEventListener('click', () => missionSheet.close());
-    missionSheet.addEventListener('pointerdown', event => { pointerOnBackdrop = event.target === missionSheet; });
-    missionSheet.addEventListener('click', event => {
-      if (pointerOnBackdrop && event.target === missionSheet) missionSheet.close();
-      pointerOnBackdrop = false;
-    });
-    missionSheet.addEventListener('close', () => {
-      pointerOnBackdrop = false;
-      if (!missionSheet.open) trigger?.focus({ preventScroll: true });
-    });
-  }
   let frame = 0;
   let revealObserver;
   const clamp = value => Math.min(1, Math.max(0, value));
