@@ -4,7 +4,6 @@
   const ui = getComputedStyle(document.documentElement);
   const uiDuration = (token, fallback) => parseFloat(ui.getPropertyValue(token)) || fallback;
   const easing = ui.getPropertyValue('--ui-ease').trim() || 'cubic-bezier(.22,1,.36,1)';
-  const revealDuration = uiDuration('--ui-duration-reveal', 560);
   const root = document.documentElement;
   const hero = document.querySelector('.home-hero');
   const heroCopy = document.querySelector('.home-hero-copy');
@@ -30,22 +29,19 @@
   const roleImage = document.querySelector('.home-role-image');
   const approach = document.querySelector('.home-approach-layout');
   const approachVisual = approach.querySelector('.home-approach-visual');
-  const services = document.querySelectorAll('.home-service');
   // Sans JavaScript les volets restent ouverts et les boutons sont masqués.
   const disclosures = [...document.querySelectorAll('.home-service-toggle')].map(button => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const state = { button, panel, open: false, animation: null };
+    const state = { open: false, animation: null };
     panel.hidden = true;
     button.hidden = false;
     button.setAttribute('aria-expanded', 'false');
-    button.innerHTML = '<span class="home-service-toggle-label">Voir plus</span><span class="home-service-toggle-icon" aria-hidden="true"></span>';
     const label = button.querySelector('.home-service-toggle-label');
+    label.textContent = 'Voir plus';
     function settle() {
       state.animation = null;
       panel.hidden = !state.open;
       panel.inert = !state.open;
-      panel.style.height = '';
-      panel.style.overflow = '';
     }
     state.settle = settle;
     state.setOpen = open => {
@@ -60,15 +56,12 @@
       label.textContent = state.open ? 'Voir moins' : 'Voir plus';
       panel.hidden = false;
       panel.inert = !state.open;
-      panel.style.height = '';
       const end = state.open ? panel.scrollHeight : 0;
       if (motion.matches || typeof panel.animate !== 'function' || Math.abs(start - end) < 1) { settle(); return; }
-      panel.style.height = start + 'px';
-      panel.style.overflow = 'hidden';
       const animation = panel.animate([
-        { height: start + 'px', opacity: startOpacity },
-        { height: end + 'px', opacity: state.open ? 1 : 0 }
-      ], { duration: uiDuration('--ui-duration-disclosure', 420), easing });
+        { height: start + 'px', opacity: startOpacity, overflow: 'clip' },
+        { height: end + 'px', opacity: state.open ? 1 : 0, overflow: 'clip' }
+      ], { duration: uiDuration('--ui-duration-base', 240), easing });
       state.animation = animation;
       animation.finished.then(() => { if (state.animation === animation) settle(); }, () => {});
     };
@@ -79,17 +72,9 @@
     });
     return state;
   });
-  const animations = new Set();
   let frame = 0;
-  let observer;
   let revealObserver;
   const clamp = value => Math.min(1, Math.max(0, value));
-  function animate(element, frames, options) {
-    if (!element || motion.matches || typeof element.animate !== 'function') return;
-    const a = element.animate(frames, options);
-    animations.add(a);
-    a.finished.then(() => animations.delete(a), () => animations.delete(a));
-  }
   function update() {
     frame = 0;
     const roleRect = role.getBoundingClientRect();
@@ -126,9 +111,6 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
   function configureMotion() {
     disclosures.forEach(state => { if (state.animation) { const active = state.animation; state.animation = null; active.cancel(); state.settle(); } });
-    animations.forEach(a => a.cancel());
-    animations.clear();
-    if (observer) observer.disconnect();
     if (revealObserver) revealObserver.disconnect();
     // Sans IntersectionObserver ou avec réduction des mouvements, tout reste affiché.
     if (motion.matches || !('IntersectionObserver' in window)) {
@@ -142,15 +124,6 @@
         revealObserver.unobserve(entry.target);
       }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
       motionTargets.forEach(target => { if (!target.hasAttribute('data-visible')) revealObserver.observe(target); });
-    }
-    if (!motion.matches && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const index = [...services].indexOf(entry.target);
-        animate(entry.target, [{ opacity: 0, transform: 'translateY(48px) scale(.97)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: revealDuration * 1.6, delay: index * 120, fill: 'backwards', easing });
-        observer.unobserve(entry.target);
-      }), { threshold: .12 });
-      services.forEach(service => observer.observe(service));
     }
     schedule();
   }
