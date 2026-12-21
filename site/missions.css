@@ -35,7 +35,7 @@
   top: var(--ui-header-offset,0px);
   z-index: 3;
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(5,minmax(0,1fr));
   padding-block: .6rem;
   background: var(--hy-beige);
   border-bottom: 1px solid color-mix(in srgb,var(--hy-violine) 20%,transparent);
@@ -170,3 +170,7 @@
 @media (prefers-reduced-motion: reduce) {
   .missions-page .mis-index a { transition: none; }
 }
+
+/* Chapitre 05 (21 décembre 2026) : sur deux colonnes, le cinquième lien du sommaire occupe toute la ligne. */
+@media (max-width: 1000px) and (min-width: 768px) { .missions-page .mis-index a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.missions-page #autres img { object-position: center 60%; }

@@ -104,3 +104,14 @@
  .references-page .project-sheet-scroll { padding-bottom:calc(var(--ui-space-7) + env(safe-area-inset-bottom)); }
  .references-page .projects-heading { align-items:flex-start; }
 }
+
+/* Références réelles (21 décembre 2026) : fiche avec galerie, crédit et défilement des visuels. */
+.references-page .project-portrait:has(.project-gallery-frame) { display:block; aspect-ratio:auto; min-height:0; overflow:visible; background:none; }
+.references-page .project-gallery-frame { position:relative; aspect-ratio:1.5; overflow:hidden; border-radius:var(--ui-radius-image); background:color-mix(in srgb,var(--hy-corail) 22%,var(--hy-beige)); }
+.references-page .project-gallery-frame > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.references-page .project-gallery-frame > span:not([class]) { position:absolute; inset:0; display:grid; place-items:center; font-size:var(--ui-type-label); }
+.references-page .project-credit { margin-top:var(--ui-space-2); font-size:.75rem; line-height:1.4; color:color-mix(in srgb,var(--hy-encre) 70%,transparent); }
+.references-page .project-gallery-controls { position:absolute; right:var(--ui-space-3); bottom:var(--ui-space-3); display:flex; align-items:center; gap:var(--ui-space-2); padding:.25rem; border-radius:999px; background:color-mix(in srgb,var(--hy-encre) 72%,transparent); color:var(--hy-beige); }
+.references-page .project-gallery-button { display:grid; place-items:center; width:2.5rem; height:2.5rem; border:0; border-radius:50%; background:transparent; color:inherit; font:inherit; font-size:1.1rem; cursor:pointer; }
+.references-page .project-gallery-button:is(:hover,:focus-visible) { background:var(--hy-beige); color:var(--hy-encre); }
+.references-page .project-gallery-count { min-width:3.2em; text-align:center; font-size:.8125rem; font-variant-numeric:tabular-nums; }

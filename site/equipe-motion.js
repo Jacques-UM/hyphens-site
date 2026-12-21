@@ -5,8 +5,6 @@
   const dialog = document.querySelector('#member-dialog');
   const sheet = dialog?.querySelector('.member-sheet');
   const portrait = dialog?.querySelector('.member-portrait');
-  const projects = dialog?.querySelector('.member-projects');
-  const projectList = projects?.querySelector('ul');
   const cards = [...document.querySelectorAll('.people-card[data-member]')];
   if (!dialog || !sheet || typeof dialog.showModal !== 'function') return;
 
@@ -18,44 +16,23 @@
       name: 'Thomas Brudnicki',
       role: 'HYPHENS Auvergne-Rhône-Alpes',
       intro: 'Ingénieur diplômé des Mines d’Alès en conception et management de la construction, Thomas a plus de dix ans d’expérience en maîtrise d’œuvre d’exécution et en pilotage d’opérations.',
-      career: 'Après avoir piloté des opérations pour des maîtres d’ouvrage publics et privés chez Builders & Partners, Thomas a assuré la direction de travaux chez Patriarche Augmented Architecture. Il accompagne aujourd’hui les clients de HYPHENS en Auvergne-Rhône-Alpes, de la conception à la mise en exploitation. Ses domaines d’expertise vont de la coordination des études à la maîtrise d’œuvre d’exécution et à la direction de travaux.',
-      projects: [
-        { name: 'Hôtels Novotel et ibis Gerland', context: 'Lyon · HYPHENS', mission: 'Rénovation en site occupé · MOEX, OPC et synthèse technique et architecturale' },
-        { name: 'Hall et galerie Béraudier, gare de Lyon Part-Dieu', context: 'Lyon · Builders & Partners', mission: 'Extension de la gare · MOEX en phase travaux' },
-        { name: 'Île de Bendor', context: 'Bandol · Builders & Partners', mission: 'Reconstruction du site hôtelier · Coordination des études en phase conception' },
-        { name: 'Silex²', context: 'Lyon · Builders & Partners', mission: 'Restructuration d’un immeuble de grande hauteur · MOEX en phase exécution' },
-        { name: 'Siège de la CAVBS', context: 'Villefranche-sur-Saône · Patriarche Augmented Architecture', mission: 'Réhabilitation de deux bâtiments · MOEX et OPC' },
-        { name: 'Groupe scolaire de Caluire-et-Cuire', context: 'Caluire-et-Cuire · Patriarche Augmented Architecture', mission: 'Réhabilitation et extension · Conception-réalisation en marché global de performance' },
-        { name: 'Pfeiffer Vacuum Academy & R&D', context: 'Chavanod · Patriarche Augmented Architecture', mission: 'Centre de recherche et de formation · Réalisation en contractant général' },
-        { name: 'Siège de la Haute Autorité de santé', context: 'Saint-Denis · Patriarche Augmented Architecture', mission: 'Réaménagement en site occupé · Conception-réalisation' },
-        { name: 'Pepper & Spicy', context: 'Dijon · Patriarche Augmented Architecture', mission: 'Construction d’un ensemble tertiaire · MOEX et OPC' },
-        { name: 'Siège de la Casden Banque Populaire', context: 'Champs-sur-Marne · Builders & Partners', mission: 'Réalisation du siège · MOEX et OPC en phase exécution' },
-        { name: 'Qu4drans', context: 'Paris · Builders & Partners', mission: 'Première tranche du projet tertiaire · MOEX en phase exécution' }
-      ]
+      career: 'Après avoir piloté des opérations pour des maîtres d’ouvrage publics et privés chez Builders & Partners, Thomas a assuré la direction de travaux chez Patriarche Augmented Architecture. Il accompagne aujourd’hui les clients de HYPHENS en Auvergne-Rhône-Alpes, de la conception à la mise en exploitation. Ses domaines d’expertise vont de la coordination des études à la maîtrise d’œuvre d’exécution et à la direction de travaux.'
     },
     'valerie-phung': {
       name: 'Valérie Phung',
-      intro: 'Architecte DPLG, Valérie a également suivi un mastère en management des entreprises de construction à l’ESTP.',
-      career: 'Son parcours associe maîtrise d’ouvrage, assistance à maîtrise d’ouvrage et maîtrise d’œuvre d’exécution. Elle a accompagné des utilisateurs, des investisseurs et des promoteurs sur des opérations immobilières complexes, notamment dans l’industrie. Elle pilote les opérations et suit les études en tenant compte des contraintes techniques, des coûts et des délais.',
-      projects: [
-        { name: 'Centre de données Hyperscale', context: 'Aulnay' },
-        { name: 'ARQUUS Satory' },
-        { name: 'Mille Arbres' },
-        { name: 'Tour Occitanie' }
-      ]
+      intro: 'Architecte DPLG, diplômée du mastère en management des entreprises de construction (AMEC) de l’ESTP, Valérie a plus de 25 ans d’expérience en project management et en ingénierie : tertiaire, centres de données, hôtellerie, immeubles de grande hauteur.',
+      career: 'Elle a dirigé Builders & Partners, société de maîtrise d’œuvre d’exécution, OPC et AMO, au service de plus de 40 clients. Elle a ensuite assuré la direction de la maîtrise d’ouvrage de la Compagnie de Phalsbourg, où elle a piloté plus de 500 000 m² de grands projets urbains, puis celle de Harvey, pour un nouveau concept hôtelier et résidentiel autour du bien-être. Elle accompagne investisseurs, promoteurs et utilisateurs de la conception à la mise en exploitation, en particulier sur les opérations complexes, en partant toujours des enjeux et des usages du client.'
     },
     'elisa-charamel': {
       name: 'Elisa Charamel',
       role: 'HYPHENS Auvergne-Rhône-Alpes',
       intro: 'Ingénieure diplômée de l’ENISE, école interne de Centrale Lyon, Elisa a commencé sa carrière chez Patriarche Augmented Architecture, en maîtrise d’œuvre d’exécution sur des opérations de construction neuve et de réhabilitation.',
-      career: 'Elle a rejoint HYPHENS en Auvergne-Rhône-Alpes, où elle met sa connaissance du terrain au service du suivi des opérations. Son parcours couvre notamment des projets hôteliers, tertiaires et résidentiels, dont des réhabilitations en site occupé.',
-      projects: [
-        { name: 'Hôtels Novotel et ibis Gerland', context: 'Lyon · HYPHENS', mission: 'Rénovation en site occupé · MOEX, OPC et synthèse technique et architecturale' },
-        { name: 'Siège de la CAVBS', context: 'Villefranche-sur-Saône · Patriarche', mission: 'Réhabilitation de deux bâtiments · MOEX et OPC' },
-        { name: 'Bureaux pour l’UNESCO', context: 'Paris · Patriarche', mission: 'Réhabilitation du bâtiment V en site occupé · MOEX' },
-        { name: 'Pepper & Spicy', context: 'Dijon · Patriarche', mission: 'Construction de deux bâtiments de bureaux et d’un commerce · MOEX et OPC' },
-        { name: 'Logements et commerce', context: 'Grenoble · Patriarche', mission: 'Construction d’un bâtiment de logements et d’un commerce · MOEX et OPC' }
-      ]
+      career: 'Elle a rejoint HYPHENS en Auvergne-Rhône-Alpes, où elle met sa connaissance du terrain au service du suivi des opérations. Son parcours couvre notamment des projets hôteliers, tertiaires et résidentiels, dont des réhabilitations en site occupé.'
+    },
+    'jerome-flauto': {
+      name: 'Jérôme Flauto',
+      intro: 'Ingénieur ETP et architecte DPLG, titulaire d’un Executive Master en stratégie et finance de l’immobilier de Sciences Po Paris, Jérôme a commencé sa carrière en agence d’architecture et en maîtrise d’œuvre, chez Stratus puis AXC.',
+      career: 'Il s’est ensuite orienté vers l’AMO et la maîtrise d’ouvrage déléguée chez Builders & Partners, comme project manager auprès de foncières et de promoteurs. Il a également conduit des projets d’investissement locatif clés en main pour des particuliers. Ces dernières années, il a été project manager au sein d’une foncière familiale, sur la rénovation et la restructuration d’immeubles de bureaux, de logements et de commerces.'
     }
   };
   const provisionalMember = {
@@ -79,24 +56,6 @@
     return animation;
   }
 
-  function renderProjects(references) {
-    if (!projects || !projectList) return;
-    projectList.replaceChildren(...references.map(({ name, context, mission }) => {
-      const item = document.createElement('li');
-      const title = document.createElement('h4');
-      title.textContent = name;
-      item.append(title);
-      const summary = [context, mission].filter(Boolean).join(' · ');
-      if (summary) {
-        const details = document.createElement('p');
-        details.textContent = summary;
-        item.append(details);
-      }
-      return item;
-    }));
-    projects.hidden = references.length === 0;
-  }
-
   function openMember(card) {
     if (dialog.open || closing) return;
     const member = members[card.dataset.member] ?? provisionalMember;
@@ -114,7 +73,6 @@
         field.hidden = !value;
       }
     });
-    renderProjects(member.projects ?? []);
     portrait.querySelector('img')?.remove();
     const photo = card.querySelector('.people-photo img');
     if (photo) {

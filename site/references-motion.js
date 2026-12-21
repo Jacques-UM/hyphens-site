@@ -4,11 +4,12 @@
 
   const dialog = document.querySelector('#project-dialog');
   const sheet = dialog?.querySelector('.project-sheet');
-  const cards = [...document.querySelectorAll('.project-card[data-project]')];
+  const grid = document.querySelector('[data-projects-grid]');
+  let cards = [];
   const status = document.querySelector('#projects-status');
   const variant = new URLSearchParams(location.search).get('variante');
   if (variant === 'liste' || variant === 'mosaique') {
-    document.querySelector('.projects-grid')?.setAttribute('data-variant', variant);
+    grid?.setAttribute('data-variant', variant);
   }
   if (!dialog || !sheet || typeof dialog.showModal !== 'function') return;
 
@@ -43,39 +44,124 @@
   }
 
   function projectTitle(project) {
-    const title = text(project.title);
-    if (title && title !== 'Nom de l’opération à renseigner') return title;
-    const index = cards.findIndex(card => card.dataset.project === project.id);
-    return 'Opération ' + String(index + 1).padStart(2, '0');
+    return text(project.title) || 'Opération à renseigner';
   }
 
-  function renderVisual(project, target) {
-    if (!target) return;
-    const source = localImage(project.image);
-    if (target.id === 'project-visual') target.hidden = !source;
-    target.replaceChildren();
-    if (source) {
-      const image = document.createElement('img');
-      image.src = source;
-      image.alt = text(project.imageAlt);
-      image.decoding = 'async';
-      image.addEventListener('error', () => {
-        const placeholder = document.createElement('span');
-        placeholder.textContent = 'Visuel en attente';
-        target.replaceChildren(placeholder);
-      }, { once: true });
-      target.append(image);
+  // Une fiche peut porter plusieurs visuels (galerie) ; l’ancien champ image reste accepté.
+  function projectImages(project) {
+    const list = Array.isArray(project.images) ? project.images : (project.image ? [{ src: project.image, alt: project.imageAlt }] : []);
+    return list.map(item => ({ src: localImage(item?.src), alt: text(item?.alt), credit: text(item?.credit) })).filter(item => item.src);
+  }
+
+  function placeholder(label) {
+    const element = document.createElement('span');
+    element.textContent = label;
+    return element;
+  }
+
+  function imageElement(item, target, fallback) {
+    const image = document.createElement('img');
+    image.src = item.src;
+    image.alt = item.alt;
+    image.decoding = 'async';
+    image.addEventListener('error', () => image.replaceWith(placeholder(fallback)), { once: true });
+    return image;
+  }
+
+  function renderCardVisual(project, target, index) {
+    const [first] = projectImages(project);
+    if (first) {
+      const image = imageElement(first, target, 'Visuel en attente');
+      image.loading = 'lazy';
+      target.replaceChildren(image);
     } else {
-      const placeholder = document.createElement('span');
-      placeholder.textContent = 'Visuel en attente';
-      target.append(placeholder);
+      const slot = placeholder(String(index + 1).padStart(2, '0'));
+      slot.className = 'project-slot';
+      slot.setAttribute('aria-hidden', 'true');
+      target.replaceChildren(slot);
     }
+  }
+
+  function renderGallery(project) {
+    const target = dialog.querySelector('#project-visual');
+    const images = projectImages(project);
+    target.replaceChildren();
+    target.hidden = !images.length;
+    if (!images.length) return;
+    let current = 0;
+    const frame = document.createElement('div');
+    frame.className = 'project-gallery-frame';
+    const credit = document.createElement('p');
+    credit.className = 'project-credit';
+    const show = index => {
+      current = (index + images.length) % images.length;
+      const item = images[current];
+      frame.querySelector('img, span:not([class])')?.remove();
+      frame.prepend(imageElement(item, frame, 'Visuel en attente'));
+      credit.textContent = item.credit;
+      credit.hidden = !item.credit;
+      if (counter) counter.textContent = `${current + 1} / ${images.length}`;
+    };
+    let counter = null;
+    target.append(frame, credit);
+    if (images.length > 1) {
+      const controls = document.createElement('div');
+      controls.className = 'project-gallery-controls';
+      const button = (label, symbol, step) => {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.className = 'project-gallery-button';
+        control.setAttribute('aria-label', label);
+        control.textContent = symbol;
+        control.addEventListener('click', () => show(current + step));
+        return control;
+      };
+      counter = document.createElement('span');
+      counter.className = 'project-gallery-count';
+      counter.setAttribute('aria-live', 'polite');
+      controls.append(button('Image précédente', '←', -1), counter, button('Image suivante', '→', 1));
+      frame.append(controls);
+    }
+    show(0);
+  }
+
+  function createCard(project, index) {
+    const card = document.createElement('button');
+    card.className = 'project-card';
+    card.type = 'button';
+    card.dataset.project = project.id;
+    const visual = document.createElement('span');
+    visual.className = 'project-card-visual';
+    renderCardVisual(project, visual, index);
+    const copy = document.createElement('span');
+    copy.className = 'project-card-copy';
+    const words = document.createElement('span');
+    const title = document.createElement('span');
+    title.className = 'project-card-title';
+    title.textContent = projectTitle(project);
+    words.append(title);
+    const summary = text(project.mission);
+    if (summary) {
+      const line = document.createElement('span');
+      line.className = 'project-card-attribution';
+      line.textContent = summary;
+      words.append(line);
+    }
+    const arrow = document.createElement('span');
+    arrow.className = 'project-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    copy.append(words, arrow);
+    card.append(visual, copy);
+    const attribution = text(project.attribution);
+    card.setAttribute('aria-label', `Ouvrir la fiche : ${projectTitle(project)}${attribution ? `, référence de ${attribution}` : ''}`);
+    return card;
   }
 
   function renderProject(project) {
     const title = projectTitle(project);
     dialog.querySelector('#project-title').textContent = title;
-    renderVisual(project, dialog.querySelector('#project-visual'));
+    renderGallery(project);
     const facts = dialog.querySelector('#project-facts');
     facts.replaceChildren();
     [
@@ -143,13 +229,6 @@
     closing = false;
   }
 
-  cards.forEach(card => {
-    card.disabled = true;
-    card.setAttribute('aria-haspopup', 'dialog');
-    card.setAttribute('aria-controls', dialog.id);
-    card.setAttribute('aria-expanded', 'false');
-    card.addEventListener('click', () => openProject(card));
-  });
   dialog.querySelectorAll('[data-close-project]').forEach(button => button.addEventListener('click', closeProject));
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
@@ -179,27 +258,23 @@
     );
   });
 
-  fetch('assets/references.json')
+  fetch('assets/references.json', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('Références indisponibles');
       return response.json();
     })
     .then(data => {
       if (!Array.isArray(data)) throw new Error('Format de références invalide');
-      projects = new Map(data.filter(project => project && text(project.id)).map(project => [project.id, project]));
-      if (cards.some(card => !projects.has(card.dataset.project))) throw new Error('Références incomplètes');
+      const list = data.filter(project => project && text(project.id));
+      projects = new Map(list.map(project => [project.id, project]));
+      cards = list.map(createCard);
       cards.forEach(card => {
-        const project = projects.get(card.dataset.project);
-        const title = projectTitle(project);
-        const attribution = text(project.attribution);
-        const byline = card.querySelector('[data-project-attribution]');
-        card.querySelector('[data-project-title]').textContent = title;
-        byline.textContent = attribution ? `Référence de ${attribution}` : '';
-        byline.hidden = !attribution;
-        card.setAttribute('aria-label', `Ouvrir la fiche : ${title}${attribution ? `, référence de ${attribution}` : ''}`);
-        if (project.image) renderVisual(project, card.querySelector('[data-project-visual]'));
-        card.disabled = false;
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.setAttribute('aria-controls', dialog.id);
+        card.setAttribute('aria-expanded', 'false');
+        card.addEventListener('click', () => openProject(card));
       });
+      grid?.replaceChildren(...cards);
       if (status) status.hidden = true;
     })
     .catch(() => {
