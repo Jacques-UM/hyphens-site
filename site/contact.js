@@ -25,7 +25,6 @@
   const form = document.querySelector('#project-form');
   const fields = document.querySelector('#project-fields');
   const preview = document.querySelector('#project-preview');
-  const previewText = document.querySelector('#project-preview-text');
   const status = document.querySelector('#project-status');
   fields.disabled = false;
   const requestedMission = new URL(location.href).searchParams.get('mission');
@@ -105,49 +104,50 @@
     }
     updateSteps();
     if (first) { first.focus(); return; }
-    const values = Object.fromEntries(new FormData(form));
-    const clean = key => String(values[key] || '').trim();
-    previewText.textContent = [
-      'HYPHENS | Présentation de projet', '',
-      `Nom : ${clean('name')}`,
-      `Organisation : ${clean('organisation') || 'Non précisée'}`,
-      `Email : ${clean('email') || 'Non précisé'}`,
-      `Téléphone : ${clean('phone') || 'Non précisé'}`,
-      `Besoin : ${clean('mission')}`, '', clean('message')
-    ].join('\n');
-    form.hidden = true;
-    preview.hidden = false;
-    status.textContent = '';
-    document.querySelector('#project-preview-title').focus();
-    preview.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    sendRequest();
   });
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitLabel = submitButton.innerHTML;
+  async function sendRequest() {
+    const endpoint = form.dataset.endpoint?.trim();
+    if (!endpoint) {
+      // Aucune adresse de réception configurée : ne jamais simuler un envoi réussi.
+      status.textContent = 'L’envoi n’est pas encore disponible : l’adresse de réception reste à configurer.';
+      status.dataset.state = 'error';
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    if (data._gotcha) return;
+    data._subject = `Site HYPHENS | ${String(data.name || '').trim()}`;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Envoi en cours…';
+    status.textContent = '';
+    delete status.dataset.state;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      updateCount();
+      updateSteps();
+      form.hidden = true;
+      preview.hidden = false;
+      document.querySelector('#project-preview-title').focus();
+      preview.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    } catch {
+      status.textContent = 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.';
+      status.dataset.state = 'error';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = submitLabel;
+    }
+  }
   document.querySelector('#edit-project').addEventListener('click', () => {
     preview.hidden = true;
     form.hidden = false;
     form.elements.name.focus();
-  });
-  document.querySelector('#copy-project').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(previewText.textContent);
-      status.textContent = 'Votre message est copié.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(previewText);
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = 'Votre message est sélectionné. Utilisez Ctrl+C ou le bouton Télécharger.';
-    }
-  });
-  document.querySelector('#download-project').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([previewText.textContent], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'hyphens-mon-projet.txt';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = 'Le téléchargement de votre message a été demandé.';
   });
 })();

@@ -9,22 +9,22 @@
   <title>HYPHENS | Parlons de votre projet.</title>
   <link rel="icon" data-hyphens href="data:,">
   <!-- Socle partagé, puis feuilles de page, puis finitions communes. -->
-  <link rel="stylesheet" href="../brand/tokens/hyphens-tokens.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="styles.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="refonte-2026.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="../brand/tokens/hyphens-ui.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="home-ui.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="home-contact.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="contact.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="interaction-polish.css?v=20261221-envoi-1">
-  <link rel="stylesheet" href="brand-intro.css?v=20261221-envoi-1">
-  <script src="../brand/tokens/hyphens-palettes.js?v=20261221-envoi-1"></script>
-  <script src="../brand/hyphens-brand.js?v=20261221-envoi-1"></script>
-  <script src="contact.js?v=20261221-envoi-1" defer></script>
-  <script src="interaction-polish.js?v=20261221-envoi-1" defer></script>
+  <link rel="stylesheet" href="../brand/tokens/hyphens-tokens.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="styles.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="refonte-2026.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="../brand/tokens/hyphens-ui.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="home-ui.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="home-contact.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="contact.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="interaction-polish.css?v=20261221-retours-1">
+  <link rel="stylesheet" href="brand-intro.css?v=20261221-retours-1">
+  <script src="../brand/tokens/hyphens-palettes.js?v=20261221-retours-1"></script>
+  <script src="../brand/hyphens-brand.js?v=20261221-retours-1"></script>
+  <script src="contact.js?v=20261221-retours-1" defer></script>
+  <script src="interaction-polish.js?v=20261221-retours-1" defer></script>
 </head>
 <body class="home-motion contact-page">
-  <script src="brand-intro.js?v=20261221-envoi-1"></script>
+  <script src="brand-intro.js?v=20261221-retours-1"></script>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <a class="brand-link" href="index.html" aria-label="HYPHENS, accueil"><hyphens-logo aria-hidden="true"></hyphens-logo></a>
@@ -45,10 +45,10 @@
         </address>
       </div>
       <div class="contact-form-panel">
-        <form id="project-form" novalidate>
+        <!-- Adresse du service de réception (par exemple un formulaire Formspree) à renseigner dans data-endpoint. -->
+        <form id="project-form" novalidate data-endpoint="">
           <fieldset id="project-fields" disabled>
             <legend>Votre projet en quelques mots</legend>
-            <p class="contact-storage-note">Préparez un brouillon à copier ou à télécharger. Ce formulaire n’envoie aucun message à HYPHENS.</p>
             <ol class="contact-steps" aria-hidden="true"><li data-step="1">Vous</li><li data-step="2">Coordonnées</li><li data-step="3">Votre projet</li></ol>
             <p class="contact-form-note" id="contact-required">* Champs obligatoires</p>
 
@@ -76,18 +76,19 @@
               <div class="contact-field"><label for="contact-message">Votre message *</label><textarea id="contact-message" name="message" rows="6" maxlength="4000" placeholder="Nature de l’opération, localisation, avancement, attentes…" required aria-describedby="contact-message-count contact-message-error"></textarea><div class="contact-field-foot"><p class="contact-error" id="contact-message-error" role="alert"></p><span class="contact-count" id="contact-message-count">0 / 4000</span></div></div>
             </div>
 
-            <button type="submit" class="button-primary">Aperçu du brouillon <span aria-hidden="true">↗</span></button>
+            <div class="contact-trap" aria-hidden="true"><label for="contact-website">Laissez ce champ vide</label><input id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+            <p class="contact-privacy">Vos informations servent uniquement à répondre à votre demande.</p>
+            <button type="submit" class="button-primary">Envoyer <span aria-hidden="true">↗</span></button>
+            <p id="project-status" class="contact-send-status" role="status" aria-live="polite"></p>
           </fieldset>
         </form>
         <section id="project-preview" class="project-preview" hidden aria-labelledby="project-preview-title">
           <hyphens-icon name="reception" aria-hidden="true"></hyphens-icon>
-          <h2 id="project-preview-title" tabindex="-1">Votre brouillon est prêt.</h2>
-          <p class="contact-honest">Aucun message n’a été envoyé. Copiez ou téléchargez votre brouillon pour le transmettre à HYPHENS.</p>
-          <pre id="project-preview-text"></pre>
-          <div class="contact-preview-actions"><button id="copy-project" class="button-primary" type="button">Copier le message <span aria-hidden="true">↗</span></button><button id="download-project" class="text-link" type="button">Télécharger</button><button id="edit-project" class="text-link" type="button">Modifier le brouillon</button></div>
-          <p id="project-status" role="status" aria-live="polite"></p>
+          <h2 id="project-preview-title" tabindex="-1">Merci, votre message est envoyé.</h2>
+          <p class="contact-honest">HYPHENS revient vers vous dans les meilleurs délais.</p>
+          <div class="contact-preview-actions"><button id="edit-project" class="text-link" type="button">Envoyer un autre message</button></div>
         </section>
-        <noscript><p class="contact-form-note">Activez JavaScript pour préparer votre message dans ce formulaire.</p></noscript>
+        <noscript><p class="contact-form-note">Activez JavaScript pour envoyer votre message depuis ce formulaire.</p></noscript>
       </div>
     </section>
   </main>

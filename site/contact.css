@@ -101,3 +101,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .contact-page .contact-context { transition: top var(--ui-duration-base) var(--ui-ease); }
 }
+
+/* Envoi direct (21 décembre 2026). */
+.contact-page .contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-page .contact-privacy { margin: 0 0 var(--ui-space-4); font-size: var(--ui-type-label); color: color-mix(in srgb, var(--hy-encre) 72%, transparent); }
+.contact-page .contact-send-status:empty { display: none; }
+.contact-page .contact-send-status[data-state="error"] { color: var(--hy-violine); padding-left: .75rem; border-left: 3px solid var(--hy-orange); }
+.contact-page #project-form button[type="submit"]:disabled { opacity: .7; cursor: progress; }

@@ -58,7 +58,10 @@
 .missions-page .mis-index a span { color: inherit; }
 .missions-page .mis-index a hyphens-icon { font-size: 1.85rem; flex: none; color: inherit; --hy-icon-accent: var(--hy-orange); }
 .missions-page .mis-index a > span:last-child { margin-left: auto; font-size: 1.15rem; }
-.missions-page .mis-index a:is(:hover,:focus-visible,[aria-current]) { background: var(--hy-violine); color: var(--hy-beige); }
+.missions-page .mis-index a:is(:hover,:focus-visible,[aria-current]) { background: var(--hy-violine); color: var(--hy-beige); border-radius: .75rem; border-bottom-color: transparent; }
+/* Le bloc actif arrondi masque les séparateurs qui le touchent. */
+.missions-page .mis-index a:is(:hover,:focus-visible,[aria-current]),
+.missions-page .mis-index a:is(:hover,:focus-visible,[aria-current]) + a { border-inline-start-color: transparent; }
 .missions-page .mis-index a:is(:hover,:focus-visible,[aria-current]) hyphens-icon { --hy-icon-accent: var(--hy-corail); }
 .missions-page .mis-progress { position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none; }
 .missions-page .mis-progress::after { content: ''; display: block; height: 100%; background: var(--hy-orange); transform: scaleX(var(--mis-progress,0)); transform-origin: left center; }
@@ -84,7 +87,7 @@
 .missions-page .mis-chapter-number { font-size: clamp(2rem,3.8vw,3.75rem); line-height: .9; letter-spacing: -.045em; color: var(--hy-orange); }
 .missions-page #opc .mis-chapter-number { color: var(--hy-corail); }
 .missions-page .mis-chapter-rule { flex: 1; height: 1px; background: var(--mis-line); }
-.missions-page .mis-chapter hyphens-icon { font-size: 1.65rem; --hy-icon-accent: var(--hy-orange); }
+.missions-page .mis-chapter hyphens-icon { font-size: 2rem; color: inherit; --hy-icon-accent: var(--hy-orange); }
 .missions-page .mis-item h2 { font-size: clamp(2.35rem,4.4vw,4.75rem); line-height: 1; letter-spacing: -.045em; text-wrap: balance; color: var(--hy-encre); }
 .missions-page .mis-item-body { grid-area: body; align-self: start; min-width: 0; max-width: 60ch; }
 .missions-page .mis-item-lead { font-size: var(--ui-type-lead); line-height: 1.4; }
@@ -107,7 +110,7 @@
 }
 .missions-page #opc h2 { color: var(--hy-beige); }
 .missions-page #opc .mis-chapter,.missions-page #opc .mis-axis-n { color: var(--hy-corail); }
-.missions-page #opc .mis-chapter hyphens-icon { --hy-icon-accent: var(--hy-corail); }
+.missions-page #opc .mis-chapter hyphens-icon { color: var(--hy-beige); --hy-icon-accent: var(--hy-corail); }
 
 @media (max-width: 1000px) {
   .missions-page .mis-index { position: relative; top: 0; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem; }

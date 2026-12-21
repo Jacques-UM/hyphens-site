@@ -198,3 +198,30 @@ html[data-header] .home-motion .site-header[data-compact] hyphens-logo { font-si
   .home-motion .button-primary:active,
   .home-motion .text-link:is(:hover, :focus-visible) > span[aria-hidden="true"] { transform: none; }
 }
+
+/* Trait d'union de marque (21 décembre 2026). Un trait et un point arrondis,
+   découpés comme les tracés du monogramme, remplacent le filet droit devant
+   les libellés. Le masque dessine la forme, le dégradé donne les deux teintes. */
+.hyphen,
+.home-motion .home-hero-kicker::before,
+.home-discovery .discovery-label::before,
+.home-discovery .discovery-work .discovery-label::before {
+  --hyphen-trait: var(--hy-orange);
+  --hyphen-point: var(--hy-corail);
+  display: inline-block;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--hyphen-trait) 0 15px, transparent 15px 18px, var(--hyphen-point) 18px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 4'%3E%3Crect width='14' height='4' rx='2'/%3E%3Crect x='18' width='4' height='4' rx='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 4'%3E%3Crect width='14' height='4' rx='2'/%3E%3Crect x='18' width='4' height='4' rx='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* Sur l'accueil, le trait se trace quand son libellé apparaît, puis le point suit. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-pret .home-motion main [data-apparition] > .hyphen {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 700ms var(--ui-ease) calc(var(--motion-delay, 0ms) + 250ms);
+  }
+  .motion-pret .home-motion main [data-apparition][data-visible] > .hyphen { clip-path: inset(0); }
+}
