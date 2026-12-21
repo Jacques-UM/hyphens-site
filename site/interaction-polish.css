@@ -225,3 +225,24 @@ html[data-header] .home-motion .site-header[data-compact] hyphens-logo { font-si
   }
   .motion-pret .home-motion main [data-apparition][data-visible] > .hyphen { clip-path: inset(0); }
 }
+
+/* Signature des héros (21 décembre 2026). Le monogramme, inchangé, est agrandi et
+   repose sur le bas de la section au lieu de flotter. Chaque page garde sa
+   transparence ; Missions adopte celle de l'accueil, son signe étant désormais grand. */
+.home-motion .home-hero-mark,
+.missions-page .mis-hero-mark,
+.team-page .people-hero-mark,
+.references-page .projects-hero-mark {
+  top: auto;
+  bottom: 0;
+  right: var(--site-gutter);
+  line-height: 0;
+  font-size: clamp(14rem, min(44vw, calc((100svh - var(--ui-header-height)) * .82)), 56rem);
+}
+.missions-page .mis-hero-mark { opacity: .28; }
+@media (max-width: 1023px) {
+  .home-motion .home-hero-mark,
+  .missions-page .mis-hero-mark,
+  .team-page .people-hero-mark,
+  .references-page .projects-hero-mark { font-size: clamp(9rem, min(52vw, 46svh), 24rem); }
+}
