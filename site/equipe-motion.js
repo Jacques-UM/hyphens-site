@@ -20,7 +20,7 @@
     },
     'valerie-phung': {
       name: 'Valérie Phung',
-      intro: 'Architecte DPLG, diplômée du mastère en management des entreprises de construction (AMEC) de l’ESTP, Valérie a plus de 25 ans d’expérience en project management et en ingénierie : tertiaire, centres de données, hôtellerie, immeubles de grande hauteur.',
+      intro: 'Architecte DPLG (1998), diplômée du mastère en management des entreprises de construction (AMEC) de l’ESTP et du Feng Shui Chue Style, Valérie a plus de 25 ans d’expérience en project management et en ingénierie sur tout type de produits : tertiaire, centres de données, hôtellerie, immeubles de grande hauteur.',
       career: 'Elle a dirigé Builders & Partners, société de maîtrise d’œuvre d’exécution, OPC et AMO, au service de plus de 40 clients. Elle a ensuite assuré la direction de la maîtrise d’ouvrage de la Compagnie de Phalsbourg, où elle a piloté plus de 500 000 m² de grands projets urbains, puis celle de Harvey, pour un nouveau concept hôtelier et résidentiel autour du bien-être. Elle accompagne investisseurs, promoteurs et utilisateurs de la conception à la mise en exploitation, en particulier sur les opérations complexes, en partant toujours des enjeux et des usages du client.'
     },
     'elisa-charamel': {

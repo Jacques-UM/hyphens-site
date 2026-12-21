@@ -2,7 +2,13 @@
   {
     "id": "novotel-ibis-gerland",
     "title": "Hôtels Novotel et ibis Lyon Gerland",
-    "images": [],
+    "images": [
+      {
+        "src": "assets/references/novotel-ibis-gerland.webp",
+        "alt": "Façades des hôtels Novotel et ibis Lyon Gerland vues en contre-plongée, avec la marquise vitrée de l’entrée.",
+        "credit": ""
+      }
+    ],
     "attribution": "",
     "location": "Lyon (69)",
     "mission": "Maîtrise d’œuvre d’exécution, OPC et synthèse technique et architecturale",
@@ -106,7 +112,23 @@
   {
     "id": "harvey",
     "title": "Harvey",
-    "images": [],
+    "images": [
+      {
+        "src": "assets/references/harvey-principale.webp",
+        "alt": "Objets de la marque Harvey posés sur une table : casquette, polo, sweat, sac en toile et brochure « L’art de vivre en mouvement ».",
+        "credit": ""
+      },
+      {
+        "src": "assets/references/harvey-chartres.webp",
+        "alt": "Entrée du club house de Harvey Chartres, café-bar, avec le blason Harvey sur la façade et quatre chaises longues.",
+        "credit": ""
+      },
+      {
+        "src": "assets/references/harvey-le-havre.webp",
+        "alt": "Rue du Havre bordée d’immeubles neufs, dont la résidence Harvey, sous un ciel de fin de journée.",
+        "credit": ""
+      }
+    ],
     "attribution": "Valérie Phung",
     "location": "Chartres, Le Havre, Angers et Marcq-en-Barœul",
     "mission": "Assistance technique à maîtrise d’ouvrage et conseil",

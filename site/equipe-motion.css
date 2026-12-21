@@ -120,3 +120,8 @@
  .team-page .people-name { font-size:clamp(1rem,4vw,1.125rem); overflow-wrap:anywhere; }
 }
 .team-page .member-more { margin-top:var(--ui-space-6); }
+
+/* Portraits uniformisés (21 décembre 2026) : têtes à la même échelle, cartes réduites car les sources sont de définition modeste. */
+.team-page .people-grid { max-width:54rem; }
+@media(max-width:1023px) { .team-page .people-grid { max-width:30rem; } }
+@media(max-width:359px) { .team-page .people-grid { max-width:15rem; } }
