@@ -82,3 +82,25 @@
 @media(max-width:767px) {
  .references-page .projects-grid[data-variant="mosaique"] .project-card:first-child { grid-column:1/-1; }
 }
+
+/* Repères des trois emplacements de démonstration. */
+.references-page .projects-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--ui-space-3); }
+.references-page .projects-note { margin:0; color:var(--hy-violine); font-size:var(--ui-type-action); }
+.references-page .project-card-visual > .project-slot { font-size:clamp(3rem,7vw,7.5rem); letter-spacing:-.06em; line-height:1; color:var(--hy-violine); }
+.references-page .project-portrait[hidden] { display:none; }
+.references-page .project-portrait[hidden] + .project-content { padding-top:calc(44px + var(--ui-space-5)); }
+@media (prefers-reduced-motion:no-preference) {
+  .references-page .project-slot { transition:transform var(--ui-duration-base) var(--ui-ease); }
+  .references-page .project-card:enabled:is(:hover,:focus-visible) .project-slot { transform:translateY(-4px); }
+}
+
+/* Fiches et cartes restent confortables au clavier comme sur écran étroit. */
+.references-page .project-card:focus-visible { outline:2px solid var(--hy-violine); outline-offset:6px; border-radius:var(--ui-radius-control); }
+.references-page .project-sheet-scroll { scrollbar-gutter:stable; }
+.references-page .project-content { max-width:58ch; }
+.references-page .project-portrait:has(img) { aspect-ratio:1.5; }
+.references-page .project-portrait img { position:absolute; inset:0; }
+@media(max-width:767px) {
+ .references-page .project-sheet-scroll { padding-bottom:calc(var(--ui-space-7) + env(safe-area-inset-bottom)); }
+ .references-page .projects-heading { align-items:flex-start; }
+}

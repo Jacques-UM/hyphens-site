@@ -1,58 +1,69 @@
 # Prototype du site HYPHENS
 
-## Résumé
+Site vitrine exploratoire consacré au project management immobilier, de la coordination des études à la réception des travaux. La mise en page de novembre 2026 utilise les couleurs, la police Apfel Grotezk et les signes de la charte fournis dans `brand/`. Identité, textes et périmètre des missions sont soumis à validation humaine par HYPHENS.
 
-Site vitrine exploratoire autour de la maîtrise d’œuvre d’exécution, de l’OPC et du suivi des dernières étapes du chantier. Le parti pris associe une typographie ample, des cadrages d’architecture, une présentation ouverte des missions et une relation client mise au premier plan. Identité, textes et périmètre métier restent soumis à validation humaine par HYPHENS. [S1]
+## Aperçu local
 
-## Ouvrir le prototype
-
-Ouvrir [index.html](index.html) directement dans un navigateur récent. Pour un aperçu HTTP, depuis la racine du repo :
+Depuis la racine du dépôt, lancer un serveur HTTP local, par exemple :
 
 ```powershell
 python -m http.server 8130 --bind 127.0.0.1
 ```
 
-Puis ouvrir [le prototype local](http://127.0.0.1:8130/site/). Le serveur reste limité à cet ordinateur. Aucun build, aucune installation de dépendance et aucun compte ne sont nécessaires.
+Ouvrir ensuite [le prototype](http://127.0.0.1:8130/site/). Le site est statique et ne nécessite aucune chaîne de compilation. Les polices sont servies localement avec les ressources de marque. La page [Aperçu de la marque](../brand/playground.html) permet de consulter les composants.
 
-La police Proxima Nova est chargée via le kit Adobe Fonts existant. Sans connexion, le repli déclaré dans les tokens de marque s’applique. Les images et les scripts du prototype sont locaux. [S2]
+## État du 14 décembre 2026
 
-## Périmètre
+Les notes datées de novembre ci-dessous sont historiques. La démo publique contrôlée porte la version du 1er décembre. Les derniers correctifs restent locaux. Jacques confirme les quatre missions, dont la coordination des études, ainsi que les trois cartes Références pour la démo. Ne jamais déposer de données privées dans le JSON public.
 
-- Accueil, présentation du rôle, missions dépliables, approche et contact.
-- [Équipe](equipe.html) : engagement, relation client et emplacement de profil avec portrait, nom, fonction et parcours à renseigner.
-- [Missions](missions.html) : les trois missions détaillées (MOEX, OPC, réception), leurs axes, la façon d’intervenir et un contact par mission. Textes repris de l’accueil, périmètres à valider.
-- [Références](references.html) : galerie d’emplacements, filtres MOEX / OPC / réception et contenu de futures fiches à renseigner. Aucune opération attribuée à HYPHENS.
-- Navigation adaptée au mobile, liens d’ancrage, navigation clavier et réduction des mouvements.
-- Barre d’atelier fixe : toutes les palettes existantes et les variantes sans barre, prolongée ou détachée du logo. Le réglage par défaut est le H central stylisé, sans barre, avec le dessin adapté automatiquement à sa taille. C’est le même composant que celui utilisé pour les fichiers maîtres de marque. [S2]
-- Réglages d’identité conservés entre les pages et partageables dans l’URL, par exemple `?palette=encre-et-prusse&variant=aucune`.
-- Animations d’entrée des titres et de l’image d’accueil, apparitions ponctuelles au défilement, ouverture du menu et du dialogue, survol des liens.
-- Accordéons animés en hauteur à l’ouverture et à la fermeture, avec inversion possible pendant le mouvement et groupe exclusif pour les missions.
-- Respect de la préférence système de réduction des mouvements, y compris si elle change pendant une animation. Le contenu reste visible et la navigation disponible sans JavaScript.
-- Parcours de contact local : validation des champs, prévisualisation, modification, copie et téléchargement d’un brouillon. Aucun message envoyé. Aucune coordonnée de contact saisie n’est enregistrée dans le stockage local.
-- Deux images d’architecture générées, légendées au plus près. Elles ne représentent aucun projet HYPHENS.
+## Pages et usages
 
-Les couleurs proviennent exclusivement des tokens de marque ; logos et monogrammes utilisent les composants existants. Les fichiers de `brand/` sont consommés sans modification. [S2]
+- Accueil : présentation, quatre liens directs vers les missions, approche et accès à Équipe et Références.
+- [Missions](missions.html) : détail des missions proposées, dont les périmètres restent à valider.
+- [Équipe](equipe.html) : trois fiches avec portrait et une carte sans fiche.
+- [Références](references.html) : cartes d’opérations à renseigner et fiches associées. Comparer la [grille](references.html), la [liste](references.html?variante=liste) et la [mosaïque](references.html?variante=mosaique). Le champ facultatif `attribution` dans `assets/references.json` affiche « Référence de … » avec un nom validé.
+- [Contact](contact.html) : formulaire avec prévisualisation, copie et téléchargement d’un brouillon local. Les données saisies restent dans la page et aucun envoi n’est effectué.
+- Les visuels d’ambiance reprennent ceux de la démo du 18 novembre. Les photos de banque utilisées sont recensées dans `../docs/assets/image-manifest.json`.
 
-## Sources
+Les anciens paramètres `palette` et `variant` sont retirés de l’adresse lors de la visite ; le réglage historique `hyphens-prototype` est supprimé du stockage local. Le contenu demeure disponible sans JavaScript, à l’exception des fonctions interactives du formulaire et des fiches. La préférence de réduction des mouvements est respectée. Les pages restent en `noindex, nofollow`.
 
-- [S1] Brief de Jacques et précisions dans le chat : maîtres d’ouvrage et architectes à parts égales ; studio singulier, expressif, technique et exigeant ; qualité et relation client prioritaires. Ajouts demandés : pages Équipe et Références avec emplacements à renseigner, animations et H central stylisé sans barre prolongée.
-- [S2] [Contexte projet](../AGENTS.md), [documentation de marque](../brand/README.md), [palettes](../brand/tokens/palettes.json) et [composants de marque](../brand/hyphens-brand.js).
-- [S3] [Site Upside Management](https://www.upsidemanagement.fr/) et documentation locale du projet Upside : architecture accueil, missions, présentation, références et contact. Adaptation aux contenus disponibles pour HYPHENS.
-- [S4] [YLLW dans Mobbin](https://mobbin.com/sites/sections/20db4fde-5843-481a-9907-f12cd851e211) : importance donnée à la photographie et aux espaces matériels.
-- [S5] [Koto dans Mobbin](https://mobbin.com/sites/sections/2ce48fe2-bea1-438e-a2aa-0b1af12f7996) : respiration, hiérarchie typographique et liste de services. Référence de composition, sans reproduction des contenus ni des actifs.
+## Structure
 
-Les [concepts visuels](design/README.md) et [briefs de génération](design/prompts-images.json) sont conservés pour permettre les itérations.
+Les cinq pages consomment les tokens et composants de `brand/`. `styles.css` contient le socle commun, les feuilles propres à chaque page traitent leurs sections, et `refonte-2026.css` contient la direction visuelle commune de la charte de novembre. `app.js` gère les interactions. Les couleurs du site utilisent les variables de marque.
 
-## Hypothèses
+## Accueil et mouvement
 
-Le prototype comprend un accueil et des pages Missions, Équipe et Références. La navigation principale pointe vers Missions ; le lien « Notre approche » a été retiré, l’approche est reprise sur la page Missions. Le logo de l’en-tête et du pied de page est la version retenue : trait prolongé, H à trois lignes. Les personnes, leurs portraits et les opérations restent des emplacements explicites, conformément au choix de Jacques. Les clients et les partenariats présents dans l’architecture Upside ne sont pas repris faute de contenus HYPHENS validés. Les textes proposés décrivent des intentions de service ; ils ne définissent pas le périmètre d’un contrat. [S1] [S3]
+L'accueil utilise `home-motion.css` et `home-motion.js`, limités à `body.home-motion`. L'en-tête et le hero occupent ensemble la hauteur visible ; sur mobile, le texte se superpose à la photographie recadrée. Les très petites hauteurs conservent un défilement pour préserver la lisibilité.
 
-Forêt et lichen est le réglage de départ de cette maquette, sans décision sur la palette définitive. Le titre a été ajusté après la précision du brief sur la qualité de la relation : « Le sens du détail. La force du lien. ». [S1] [S2]
+« Notre rôle » montre une grande photographie bord à bord sur toute la hauteur de la partie droite. Sur mobile, la photo occupe toute la largeur sous le texte. Les quatre missions utilisent des cartes beige contrastées, avec résumé et lien Voir plus vers le chapitre correspondant. Les actions principales ouvrent les détails correspondants sur la page Missions. L'approche est un parcours de trois étapes avec image fixe sur ordinateur, progression au défilement et repère de l'étape courante. Le scroll reste natif. La réduction des mouvements désactive les déplacements et transitions ; le texte reste présent sans JavaScript.
 
-## Limites et validation avant publication
+Brief : `../docs/plans/2026-11-16-accueil-motion.md`. Contrôles et captures : `../docs/qa/home-motion/`.
 
-Prototype exploratoire, sans publication. Le formulaire permet seulement une démonstration locale. Il faudra confirmer les activités et la méthode, les typologies d’opérations, la zone d’intervention, les coordonnées, les mentions légales et les informations de confidentialité, puis connecter un canal de contact réellement exploitable.
+## Découvrir HYPHENS
 
-Les images générées sont des illustrations fictives. Les références réelles pourront remplacer ces illustrations lorsque les missions attribuées et les droits de diffusion seront validés. Aucune référence, équipe, ancienneté, performance ou témoignage client n’est inventé.
+La section `#decouvrir` fusionne l’ancien bandeau « La qualité » et les accès Équipe et Références. `discovery-motion.css` et `discovery-motion.js` isolent sa composition et son mouvement. Les liens restent natifs et le contenu est visible sans JavaScript. Le panneau Références utilise une photographie d’architecture à titre d’illustration. Cette proposition visuelle reste soumise à validation humaine.
 
-Vérification du rendu et des interactions dans le navigateur intégré de Codex sur ordinateur, tablette et mobile. La revue indépendante a conduit à renforcer les bordures des champs en utilisant un rôle de couleur plus contrasté. Une validation humaine du design et des contenus reste nécessaire ; les autres moteurs de navigateur et les lecteurs d’écran n’ont pas fait l’objet d’une campagne complète.
+## Logos clients
+
+La section `#clients`, entre Missions et Notre approche, utilise `clients-carousel.css` et `clients-carousel.js`. Le bandeau est une démonstration avec emplacements provisoires, explicitement signalés. Aucun client ou logo de tiers n'est ajouté sans validation de Jacques.
+
+Pour intégrer les actifs validés, remplacer les contenus des `li` de `.clients-list` par des images locales SVG ou PNG avec `alt` au nom du client. Conserver les proportions du logo ; la feuille limite la hauteur sans déformation. Retirer la mention provisoire seulement après validation de tous les logos affichés. Mettre à jour les libellés accessibles des commandes si nécessaire.
+
+Les boutons précédent et suivant parcourent la liste. Le défilement est continu à 32 pixels par seconde et boucle grâce à deux copies décoratives masquées aux technologies d’assistance. Il se suspend au focus de la liste, pendant une interaction tactile, hors écran, lorsque l’onglet est masqué et avec la préférence de réduction des mouvements. Le survol ne bloque pas le mouvement. Une pause manuelle est disponible. Sans JavaScript, la liste reste défilable et les commandes non fonctionnelles sont masquées.
+
+Références de composition : [Headspace](https://mobbin.com/sites/sections/1abcbbef-2b95-454e-a798-96eee37e6601) et [Zipline](https://mobbin.com/sites/sections/e2652d09-6e80-4d0e-a410-205f11d3cd09), examinées via Mobbin. Leurs marques ne sont pas utilisées comme clients HYPHENS.
+
+## Système UI, pilote de l'accueil
+
+Le référentiel est dans `docs/design-system-ux-ui.md`. Les valeurs UI sont centralisées dans `brand/tokens/hyphens-ui.css` (source CSS directement éditable). `home-ui.css` applique le socle partagé uniquement à l'accueil pendant validation : navigation, actions, contact, dialogues et footer. Les trois feuilles de composants consomment les mêmes tokens pour les titres, cartes, images, rythme et transitions. Les couleurs restent dans la génération de marque existante. Les pages secondaires seront migrées après appréciation du pilote par Jacques.
+
+Les cartes et photos suivent des rayons distincts. Le détail des contrôles et de leurs limites est consigné dans `docs/plans/2026-11-17-systeme-ui-accueil.md`. Toute appréciation et diffusion restent soumises à validation humaine.
+
+## Avant publication
+
+Actualisation du 17 novembre : Jacques a demandé le retrait des annotations visibles de prototype et des légendes d'illustration. Les images restent des visuels générés, sans attribution à des réalisations HYPHENS. Les modules clients, profils et références non renseignés sont masqués. La page Contact dédiée (`contact.html`, `contact.css`, `contact.js`) prépare une demande locale, sans envoi ; aucun email ni téléphone fourni à ce stade. Le raccordement à un destinataire/service reste nécessaire pour recevoir les demandes. Le style contact/footer est isolé dans `home-contact.css`. Site toujours local et noindex, sans publication.
+
+Confirmer les activités, textes, coordonnées, personnes et références, ainsi que les droits de publication des images définitives. Établir les mentions légales et informations de confidentialité, puis connecter un canal de contact réel. La mise en page et les contenus sont à valider par HYPHENS. Les résultats de la revue fonctionnelle et visuelle sont documentés séparément dans `docs/qa/`.
+
+
+Les URL de `home-motion.css` et `home-motion.js` dans l'accueil portent une version pour invalider les anciennes copies du navigateur. Lors d'une évolution de ces fichiers, actualiser ce suffixe ensemble. Un mélange de HTML récent et de CSS ancien a été constaté et corrigé dans le Chrome de Jacques.

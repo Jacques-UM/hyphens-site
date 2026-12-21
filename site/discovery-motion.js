@@ -26,14 +26,15 @@
     if (visible && !preference.matches && !document.hidden && !frame) frame = requestAnimationFrame(updateProgress);
   }
   function reveal() {
-    if (revealed || preference.matches || typeof section.animate !== 'function') return;
+    if (revealed || preference.matches) return;
     revealed = true;
     section.setAttribute('data-revealed', '');
+    if (typeof section.animate !== 'function') return;
     section.querySelectorAll('.discovery-heading, .discovery-panel').forEach((element, index) => {
       const animation = element.animate([
-        { opacity: 0, transform: 'translateY(40px)' },
+        { opacity: 0, transform: 'translateY(20px)' },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: revealDuration * 1.6, delay: index * 140, fill: 'backwards', easing });
+      ], { duration: revealDuration, delay: index * 80, fill: 'backwards', easing });
       animations.add(animation);
       animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
     });
@@ -46,6 +47,7 @@
     else schedule();
   }
   // Le contenu reste visible sans JavaScript ou sans IntersectionObserver.
+  section.addEventListener('focusin', () => { reveal(); stopAnimations(); });
   if ('IntersectionObserver' in window) {
     section.querySelectorAll('.discovery-panel').forEach((panel, index) => panel.style.setProperty('--panel-index', index));
     if (!preference.matches) section.setAttribute('data-reveal-ready', '');

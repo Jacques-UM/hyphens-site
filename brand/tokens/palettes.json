@@ -1,9 +1,9 @@
 {
   "_lisezmoi": "Source unique des palettes HYPHENS. Après modification, lancer : python brand/build_tokens.py (régénère hyphens-tokens.css et hyphens-palettes.js). Chaque rôle a un usage précis, ne pas en ajouter sans besoin réel.",
-  "defaut": "tirage-de-plan",
+  "defaut": "charte-2026",
   "roles": {
-    "logoExterieur": "H extérieur du monogramme (fûts extérieurs et lignes en U et en n) et texte du logo sur fond clair",
-    "logoInterieur": "H intérieur du monogramme (fûts médians et barre, trait d'union) sur fond clair",
+    "logoExterieur": "Couleur du mot du logo sur fond clair (rôle historique conservé)",
+    "logoInterieur": "Couleur principale du monogramme (rôle historique conservé)",
     "logoExterieurFonce": "H extérieur et texte du logo sur fond foncé",
     "logoInterieurFonce": "H intérieur sur fond foncé",
     "texte": "texte courant et titres",
@@ -104,6 +104,28 @@
       "fonce": "#2E2925",
       "trait": "#DCD4C8",
       "signal": "#C0612B"
+    },
+    "charte-2026": {
+      "nom": "Charte novembre 2026",
+      "idee": "Identité issue du PDF de charte validé comme source : orange, violine, corail, encre et beige.",
+      "logoExterieur": "#631844",
+      "logoInterieur": "#e94f2a",
+      "logoExterieurFonce": "#fff5e8",
+      "logoInterieurFonce": "#f28e5d",
+      "texte": "#331229",
+      "texteSecondaire": "#631844",
+      "fond": "#fff5e8",
+      "surface": "#f28e5d",
+      "fonce": "#631844",
+      "trait": "#631844",
+      "signal": "#e94f2a"
     }
+  },
+  "couleursCharte": {
+    "orange": "#e94f2a",
+    "violine": "#631844",
+    "corail": "#f28e5d",
+    "encre": "#331229",
+    "beige": "#fff5e8"
   }
 }

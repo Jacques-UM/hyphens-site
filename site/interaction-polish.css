@@ -59,9 +59,29 @@
     overscroll-behavior: contain;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-
+@media (max-width: 1000px) {
+  html[data-navigation="ready"] .home-motion .navigation[data-open] {
+    gap: 0;
+    padding-block: var(--ui-space-2) var(--ui-space-4);
+  }
+  .home-motion .navigation[data-open] a {
+    min-height: 3.5rem;
+    justify-content: space-between;
+    font-size: var(--ui-type-lead);
+    border-bottom: 1px solid color-mix(in srgb,var(--hy-violine) 16%,transparent);
+  }
+  .home-motion .navigation[data-open] a::after { bottom: -1px; }
+  .home-motion .navigation[data-open] a[aria-current]::before {
+    content: "";
+    order: 1;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--hy-orange);
+  }
 }
+.home-motion .footer-pages a[aria-current] { color: var(--hy-corail); }
+.home-motion .footer-pages a[aria-current]:focus-visible { color: var(--hy-beige); }
 
 /* En-tête fixe partagé. Il reste dans le flux : les heros calculés sur
    --ui-header-height gardent exactement un écran avec l'en-tête. */
@@ -118,9 +138,16 @@ html[data-header] .home-motion .site-header[data-compact] hyphens-logo { font-si
 }
 
 /* Le sommaire sticky des missions se range sous l'en-tête quand celui-ci revient. */
-html[data-header] .missions-page .mis-index {
-  top: var(--ui-header-offset);
-  transition: top 360ms var(--ui-ease);
+@media (min-width: 1001px) {
+  html[data-header] .missions-page .mis-index {
+    top: var(--ui-header-offset);
+    transition: top 360ms var(--ui-ease);
+  }
+}
+.contact-page .button-primary:focus-visible,
+.missions-page .mis-index a:focus-visible {
+  outline: 3px solid var(--hy-violine);
+  outline-offset: 4px;
 }
 
 /* Navigation : filet qui entre par la gauche et sort par la droite. */
@@ -163,7 +190,11 @@ html[data-header] .missions-page .mis-index {
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .home-motion .site-header,
-  .home-motion .site-header hyphens-logo { transition: none; }
+  .home-motion .site-header hyphens-logo,
+  .home-motion .navigation a::after,
+  .home-motion .menu-toggle .menu-lines::before,
+  .home-motion .menu-toggle .menu-lines::after,
+  html[data-header] .missions-page .mis-index { transition: none; }
   .home-motion .button-primary:active,
   .home-motion .text-link:is(:hover, :focus-visible) > span[aria-hidden="true"] { transform: none; }
 }

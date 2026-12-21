@@ -42,9 +42,17 @@
     } catch { return null; }
   }
 
+  function projectTitle(project) {
+    const title = text(project.title);
+    if (title && title !== 'Nom de l’opération à renseigner') return title;
+    const index = cards.findIndex(card => card.dataset.project === project.id);
+    return 'Opération ' + String(index + 1).padStart(2, '0');
+  }
+
   function renderVisual(project, target) {
     if (!target) return;
     const source = localImage(project.image);
+    if (target.id === 'project-visual') target.hidden = !source;
     target.replaceChildren();
     if (source) {
       const image = document.createElement('img');
@@ -53,19 +61,19 @@
       image.decoding = 'async';
       image.addEventListener('error', () => {
         const placeholder = document.createElement('span');
-        placeholder.textContent = 'Photo à ajouter';
+        placeholder.textContent = 'Visuel en attente';
         target.replaceChildren(placeholder);
       }, { once: true });
       target.append(image);
     } else {
       const placeholder = document.createElement('span');
-      placeholder.textContent = 'Photo à ajouter';
+      placeholder.textContent = 'Visuel en attente';
       target.append(placeholder);
     }
   }
 
   function renderProject(project) {
-    const title = text(project.title) || 'Nom de l’opération à renseigner';
+    const title = projectTitle(project);
     dialog.querySelector('#project-title').textContent = title;
     renderVisual(project, dialog.querySelector('#project-visual'));
     const facts = dialog.querySelector('#project-facts');
@@ -182,7 +190,7 @@
       if (cards.some(card => !projects.has(card.dataset.project))) throw new Error('Références incomplètes');
       cards.forEach(card => {
         const project = projects.get(card.dataset.project);
-        const title = text(project.title) || 'Nom de l’opération à renseigner';
+        const title = projectTitle(project);
         const attribution = text(project.attribution);
         const byline = card.querySelector('[data-project-attribution]');
         card.querySelector('[data-project-title]').textContent = title;

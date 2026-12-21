@@ -16,7 +16,10 @@
 
   function updateCurrentMission() {
     pendingFrame = 0;
-    const threshold = window.innerHeight * .4;
+    // Inclure le décalage d’ancre, même en mode paysage de faible hauteur.
+    const inset = parseFloat(tokens.scrollPaddingTop) || 0;
+    const margin = sections.length ? parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0 : 0;
+    const threshold = Math.max(window.innerHeight * .4, inset + margin + 1);
     let activeId = '';
     sections.forEach(section => {
       if (section.getBoundingClientRect().top <= threshold) activeId = section.id;

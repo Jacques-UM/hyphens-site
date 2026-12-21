@@ -56,6 +56,8 @@
 .team-page .member-projects p { margin-top:var(--ui-space-1); font-size:.875rem; line-height:1.4; }
 @media(min-width:640px) { .team-page .member-projects ul { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:1023px) { .team-page .people-grid { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:38rem; } }
+/* Héro Équipe : la photo panoramique place le groupe à droite ; en portrait, le cadrage le suit. */
+@media(max-width:1023px) and (orientation:portrait) { .team-page .people-hero-image img { object-position:66% 48%; } }
 @media(max-width:767px) {
  .team-page .people-hero { padding-block:var(--ui-space-7); }
  .team-page .people-hero::before { background:color-mix(in srgb,var(--hy-encre) 80%,transparent); }
@@ -109,4 +111,17 @@
  .team-page .team-terrain img { aspect-ratio:1.4; }
  .team-page .team-terrain > div { display:block; }
  .team-page .team-terrain h2 { max-width:none; }
+}
+
+/* Les portraits gardent le même cadre et les fiches restent lisibles sur mobile. */
+.team-page .people-photo > img { object-fit:cover; object-position:center top; }
+.team-page button.people-card { cursor:pointer; }
+.team-page .people-card:focus-visible { outline:2px solid var(--hy-violine); outline-offset:6px; }
+.team-page .member-sheet-scroll { scrollbar-gutter:stable; }
+.team-page .member-content { max-width:58ch; }
+.team-page .member-projects li { break-inside:avoid; }
+@media(max-width:767px) {
+ .team-page .member-sheet-scroll { padding-bottom:calc(var(--ui-space-7) + env(safe-area-inset-bottom)); }
+ .team-page .member-portrait:has(> img) { width:min(48%,180px); }
+ .team-page .people-name { font-size:clamp(1rem,4vw,1.125rem); overflow-wrap:anywhere; }
 }

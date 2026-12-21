@@ -2,6 +2,7 @@
   'use strict';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
+  const header = document.querySelector('.site-header');
   const hero = document.querySelector('.home-hero');
   const heroCopy = document.querySelector('.home-hero-copy');
   const heroFrame = document.querySelector('.home-hero-frame');
@@ -26,6 +27,11 @@
   const roleImage = document.querySelector('.home-role-image');
   const approach = document.querySelector('.home-approach-layout');
   const approachVisual = approach.querySelector('.home-approach-visual');
+  const steps = [...approach.querySelectorAll('.home-step')];
+  const nodes = approach.querySelectorAll('[data-step-node]');
+  const label = approach.querySelector('.home-current-label');
+  const currentIcon = approach.querySelector('.home-current-icon');
+  let activeStep = -1;
   let frame = 0;
   let revealObserver;
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -46,9 +52,8 @@
     }
     // Au zoom ou avec de grandes polices, ne jamais fixer un bloc trop haut.
     const stickyClearance = parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
-    const headerOffset = parseFloat(getComputedStyle(approachVisual).getPropertyValue('--ui-header-offset')) || 0;
+    const headerOffset = root.dataset.header === 'hidden' ? 0 : header.offsetHeight;
     approachVisual.toggleAttribute('data-sticky-overflow', approachVisual.offsetHeight > innerHeight - stickyClearance - headerOffset);
-    const steps = [...approach.querySelectorAll('.home-step')];
     const first = steps[0].getBoundingClientRect();
     const last = steps[steps.length - 1].getBoundingClientRect();
     const span = Math.max(1, last.top - first.top);
@@ -56,10 +61,11 @@
     approach.style.setProperty('--approach-progress', progress.toFixed(3));
     // Une étape devient courante quand son début atteint le milieu de l'écran.
     const current = steps.reduce((active, step, index) => step.getBoundingClientRect().top <= innerHeight * .55 ? index : active, 0);
+    if (activeStep === current) return;
+    activeStep = current;
     steps.forEach((step, index) => step.toggleAttribute('data-active', index === current));
-    approach.querySelectorAll('[data-step-node]').forEach((node, index) => node.toggleAttribute('data-active', index === current));
-    approach.querySelector('.home-current-label').textContent = steps[current].querySelector('h3').textContent;
-    const currentIcon = approach.querySelector('.home-current-icon');
+    nodes.forEach((node, index) => node.toggleAttribute('data-active', index === current));
+    label.textContent = steps[current].querySelector('h3').textContent;
     if (currentIcon.getAttribute('name') !== steps[current].dataset.icon) currentIcon.setAttribute('name', steps[current].dataset.icon);
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }

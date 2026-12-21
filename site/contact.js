@@ -32,16 +32,19 @@
   if ([...form.elements.mission.options].some(option => option.value === requestedMission)) form.elements.mission.value = requestedMission;
 
   const $ = selector => form.querySelector(selector);
-  const rules = {
-    name: () => form.elements.name.value.trim() ? '' : 'Indiquez votre nom.',
-    reach: () => {
+  function checkReach() {
       const email = form.elements.email.value.trim();
       const phone = form.elements.phone.value.trim();
-      if (!email && !phone) return 'Indiquez un email ou un téléphone, l’un des deux suffit.';
-      if (email && !form.elements.email.checkValidity()) return 'Cette adresse email semble incomplète.';
-      if (phone && phone.replace(/\D/g, '').length < 6) return 'Ce numéro de téléphone semble incomplet.';
-      return '';
-    },
+      if (!email && !phone) return { error: 'Indiquez un email ou un téléphone, l’un des deux suffit.' };
+      if (email && !form.elements.email.validity.valid) return { field: 'email', error: 'Cette adresse email semble incomplète.' };
+      if (phone && (phone.replace(/\D/g, '').length < 6 || !/^\+?[\d\s().-]+$/.test(phone))) {
+        return { field: 'phone', error: 'Vérifiez le numéro de téléphone.' };
+      }
+      return { error: '' };
+  }
+  const rules = {
+    name: () => form.elements.name.value.trim() ? '' : 'Indiquez votre nom.',
+    reach: () => checkReach().error,
     message: () => form.elements.message.value.trim() ? '' : 'Décrivez brièvement votre projet.'
   };
   const targets = {
@@ -50,9 +53,11 @@
   function showError(key, text) {
     const box = $(`#contact-${key}-error`);
     box.textContent = text;
+    const invalidField = key === 'reach' && text ? checkReach().field : null;
     targets[key].forEach(selector => {
       const field = $(selector);
-      if (text) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+      if (text && (!invalidField || invalidField === field.name)) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
     });
     box.closest('.contact-group, .contact-field')?.toggleAttribute('data-invalid', Boolean(text));
   }
@@ -77,6 +82,8 @@
     updateSteps();
   });
   form.addEventListener('focusout', event => {
+    // Le contrôle complet suit au submit. Ne pas déplacer le bouton sous le pointeur.
+    if (event.relatedTarget?.matches('button[type="submit"]')) return;
     const field = event.target;
     for (const key of Object.keys(targets)) {
       if (!targets[key].some(selector => $(selector) === field)) continue;
@@ -94,7 +101,7 @@
     for (const key of Object.keys(targets)) {
       const text = rules[key]();
       showError(key, text);
-      if (text && !first) first = $(targets[key][0]);
+      if (text && !first) first = form.querySelector('[aria-invalid="true"]');
     }
     updateSteps();
     if (first) { first.focus(); return; }

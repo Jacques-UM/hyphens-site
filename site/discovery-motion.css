@@ -32,14 +32,16 @@
 }
 
 /* Accès éditoriaux : deux liens photographiques, distincts des cartes Missions. */
-.home-motion .home-discovery { display:block; }
+.home-motion .home-discovery { display:block; border-top: 1px solid color-mix(in srgb,var(--hy-violine) 20%, transparent); }
 .home-discovery .discovery-heading { display:flex; align-items:baseline; justify-content:space-between; gap:var(--ui-space-6); margin-bottom:var(--ui-content-gap); }
 .home-discovery .discovery-panels { width:100%; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ui-content-gap); }
 .home-discovery .discovery-panel { display:grid; grid-template-columns:minmax(120px,.65fr) minmax(0,1fr); padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; color:var(--hy-violine); gap:var(--ui-space-5); }
 .home-discovery .discovery-art { height:100%; min-height:180px; border-radius:var(--ui-radius-image); }
 .home-discovery .discovery-art::after { display:none; }
 .home-discovery .discovery-panel-copy { padding:var(--ui-space-3) 0; }
-.home-discovery .discovery-panel h3 { font-size:var(--ui-type-lead); margin-block:var(--ui-space-3) var(--ui-space-4); }
+.home-discovery .discovery-panel h3 { font-size:clamp(1.25rem, 2vw, 1.75rem); text-wrap:balance; margin-block:var(--ui-space-3) var(--ui-space-4); }
+.home-discovery .discovery-cta { transition: color var(--ui-duration-base), background var(--ui-duration-base); }
+.home-discovery .discovery-panel:is(:hover, :focus-visible) .discovery-cta { color:var(--hy-beige); background:var(--hy-violine); }
 .home-discovery .discovery-cta { border-color:color-mix(in srgb,var(--hy-violine) 20%,transparent); font-size:var(--ui-type-label); }
 .home-discovery .discovery-work .discovery-label::before { background:var(--hy-orange); }
 .home-discovery .discovery-panel:is(:hover,:focus-visible) { box-shadow:none; }
@@ -51,7 +53,7 @@
 }
 @media(max-width:600px) {
  .home-discovery .discovery-panels { grid-template-columns:1fr; }
- .home-discovery .discovery-panel { grid-template-columns:120px minmax(0,1fr); gap:var(--ui-space-4); }
+ .home-discovery .discovery-panel { grid-template-columns:min(31vw, 144px) minmax(0,1fr); gap:var(--ui-space-4); }
  .home-discovery .discovery-art { height:100%; min-height:195px; }
  .home-discovery .discovery-cta { gap:var(--ui-space-2); }
 }
