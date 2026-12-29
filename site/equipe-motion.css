@@ -92,21 +92,11 @@
  .team-page .team-dialogue-intro { max-width:58ch; font-size:var(--ui-type-lead); }
  .team-page .team-relationships { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ui-space-6); margin-top:var(--ui-space-8); }
 }
-/* Une vue panoramique suivie d'une légende éditoriale, sans nouveau bloc carte. */
-.team-page .team-terrain { grid-template-columns:1fr; gap:var(--ui-space-6); }
-.team-page .team-terrain figure { position:relative; }
-.team-page .team-terrain img { display:block; aspect-ratio:2.2; object-position:50% 55%; }
-.team-page .team-terrain > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 var(--ui-space-8); align-items:start; padding-top:var(--ui-space-5); border-top:1px solid color-mix(in srgb,var(--hy-violine) 20%,transparent); }
-.team-page .team-terrain .section-label { grid-column:1; }
-.team-page .team-terrain h2 { grid-column:1; grid-row:2 / span 2; margin-top:var(--ui-space-4); max-width:22ch; }
-.team-page .team-terrain p:not(.section-label) { grid-column:2; margin-top:var(--ui-space-4); max-width:60ch; }
-.team-page .team-terrain h2 + p { grid-row:2; }
-.team-page .team-terrain h2 + p + p { grid-row:3; }
-@media(max-width:767px) {
- .team-page .team-terrain img { aspect-ratio:1.4; }
- .team-page .team-terrain > div { display:block; }
- .team-page .team-terrain h2 { max-width:none; }
-}
+/* Terrain : texte à gauche, photo à droite ; l'un sous l'autre sur mobile. */
+.team-page .team-terrain img { display:block; aspect-ratio:4/3; object-position:50% 55%; }
+.team-page .team-terrain h2 { max-width:16ch; }
+.team-page .team-terrain p:not(.section-label) { max-width:52ch; }
+@media(max-width:767px) { .team-page .team-terrain h2 { max-width:none; } }
 
 /* Les portraits gardent le même cadre et les fiches restent lisibles sur mobile. */
 .team-page .people-photo > img { object-fit:cover; object-position:center top; }
@@ -122,6 +112,11 @@
 .team-page .member-more { margin-top:var(--ui-space-6); }
 
 /* Portraits uniformisés (21 décembre 2026) : têtes à la même échelle, cartes réduites car les sources sont de définition modeste. */
-.team-page .people-grid { max-width:54rem; }
+/* Profils et titre centrés dans la page (29 décembre 2026). */
+.team-page .people-grid { max-width:54rem; margin-inline:auto; }
+.team-page .people-heading { text-align:center; }
+.team-page .people-heading .section-label { justify-content:center; }
 @media(max-width:1023px) { .team-page .people-grid { max-width:30rem; } }
 @media(max-width:359px) { .team-page .people-grid { max-width:15rem; } }
+/* Cartes réduites : chaque nom tient sur une ligne, les boutons restent alignés. */
+@media(min-width:1024px) { .team-page .people-name { font-size:1.125rem; } }
