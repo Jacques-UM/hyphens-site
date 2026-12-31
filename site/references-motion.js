@@ -43,6 +43,28 @@
     } catch { return null; }
   }
 
+  // Liens de crédit : adresses https uniquement.
+  function externalUrl(value) {
+    try { const url = new URL(text(value)); return url.protocol === 'https:' ? url.href : null; } catch { return null; }
+  }
+
+  function creditLink(label, href) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = label;
+    link.setAttribute('aria-label', `${label} (nouvel onglet)`);
+    return link;
+  }
+
+  function renderCredit(target, item) {
+    target.replaceChildren(item.credit);
+    if (item.creditUrl) target.append(' · ', creditLink('Source', item.creditUrl));
+    if (item.licenseUrl) target.append(' · ', creditLink('Licence', item.licenseUrl), ' · Image redimensionnée');
+    target.hidden = !item.credit;
+  }
+
   function projectTitle(project) {
     return text(project.title) || 'Opération à renseigner';
   }
@@ -50,7 +72,7 @@
   // Une fiche peut porter plusieurs visuels (galerie) ; l’ancien champ image reste accepté.
   function projectImages(project) {
     const list = Array.isArray(project.images) ? project.images : (project.image ? [{ src: project.image, alt: project.imageAlt }] : []);
-    return list.map(item => ({ src: localImage(item?.src), alt: text(item?.alt), credit: text(item?.credit) })).filter(item => item.src);
+    return list.map(item => ({ src: localImage(item?.src), alt: text(item?.alt), credit: text(item?.credit), creditUrl: externalUrl(item?.creditUrl), licenseUrl: externalUrl(item?.licenseUrl), thumb: localImage(item?.thumb), position: text(item?.position) })).filter(item => item.src);
   }
 
   function placeholder(label) {
@@ -63,6 +85,7 @@
     const image = document.createElement('img');
     image.src = item.src;
     image.alt = item.alt;
+    if (item.position) image.style.objectPosition = item.position;
     image.decoding = 'async';
     image.addEventListener('error', () => image.replaceWith(placeholder(fallback)), { once: true });
     return image;
@@ -71,7 +94,7 @@
   function renderCardVisual(project, target, index) {
     const [first] = projectImages(project);
     if (first) {
-      const image = imageElement(first, target, 'Visuel en attente');
+      const image = imageElement({ ...first, src: first.thumb ?? first.src }, target, 'Visuel en attente');
       image.loading = 'lazy';
       target.replaceChildren(image);
     } else {
@@ -98,8 +121,7 @@
       const item = images[current];
       frame.querySelector('img, span:not([class])')?.remove();
       frame.prepend(imageElement(item, frame, 'Visuel en attente'));
-      credit.textContent = item.credit;
-      credit.hidden = !item.credit;
+      renderCredit(credit, item);
       if (counter) counter.textContent = `${current + 1} / ${images.length}`;
     };
     let counter = null;
@@ -154,7 +176,7 @@
     copy.append(words, arrow);
     card.append(visual, copy);
     const attribution = text(project.attribution);
-    card.setAttribute('aria-label', `Ouvrir la fiche : ${projectTitle(project)}${attribution ? `, référence de ${attribution}` : ''}`);
+    card.setAttribute('aria-label', `Ouvrir la fiche : ${projectTitle(project)}${summary ? `, ${summary}` : ''}${attribution ? `, référence de ${attribution}` : ''}`);
     return card;
   }
 
@@ -199,6 +221,9 @@
     renderProject(project);
     opener = card;
     savedOverflow = document.body.style.overflow;
+    // Compense la barre de défilement pour éviter un décalage de la page.
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = gap > 0 ? `${gap}px` : '';
     document.body.style.overflow = 'hidden';
     card.setAttribute('aria-expanded', 'true');
     dialog.removeAttribute('data-closing');
@@ -234,14 +259,18 @@
     event.preventDefault();
     closeProject();
   });
+  // Une sélection de texte relâchée hors de la fiche ne doit pas la fermer.
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', event => { pressedOutside = event.target === dialog; });
   dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
+    if (event.target !== dialog || !pressedOutside) return;
     const bounds = sheet.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeProject();
   });
   dialog.addEventListener('close', () => {
     dialog.removeAttribute('data-closing');
     document.body.style.overflow = savedOverflow;
+    document.body.style.paddingRight = '';
     cards.forEach(card => card.setAttribute('aria-expanded', 'false'));
     opener?.focus({ preventScroll: true });
     opener = null;

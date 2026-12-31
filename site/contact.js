@@ -112,7 +112,7 @@
     const endpoint = form.dataset.endpoint?.trim();
     if (!endpoint) {
       // Aucune adresse de réception configurée : ne jamais simuler un envoi réussi.
-      status.textContent = 'L’envoi n’est pas encore disponible : l’adresse de réception reste à configurer.';
+      status.textContent = 'L’envoi n’est pas encore disponible : l’adresse de réception reste à configurer.';
       status.dataset.state = 'error';
       return;
     }
@@ -140,6 +140,9 @@
     } catch {
       status.textContent = 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.';
       status.dataset.state = 'error';
+      // Rendre le focus au bouton, perdu pendant sa désactivation.
+      submitButton.disabled = false;
+      if (document.activeElement === document.body) submitButton.focus({ preventScroll: true });
     } finally {
       submitButton.disabled = false;
       submitButton.innerHTML = submitLabel;

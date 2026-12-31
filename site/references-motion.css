@@ -85,7 +85,7 @@
 
 /* Repères des trois emplacements de démonstration. */
 .references-page .projects-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--ui-space-3); }
-.references-page .projects-note { margin:0; color:var(--hy-violine); font-size:var(--ui-type-action); }
+.references-page .projects-note { margin:0; max-width:34rem; color:var(--hy-violine); font-size:var(--ui-type-action); }
 .references-page .project-card-visual > .project-slot { font-size:clamp(3rem,7vw,7.5rem); letter-spacing:-.06em; line-height:1; color:var(--hy-violine); }
 .references-page .project-portrait[hidden] { display:none; }
 .references-page .project-portrait[hidden] + .project-content { padding-top:calc(44px + var(--ui-space-5)); }
@@ -112,6 +112,8 @@
 .references-page .project-gallery-frame > span:not([class]) { position:absolute; inset:0; display:grid; place-items:center; font-size:var(--ui-type-label); }
 .references-page .project-credit { margin-top:var(--ui-space-2); font-size:.75rem; line-height:1.4; color:color-mix(in srgb,var(--hy-encre) 70%,transparent); }
 .references-page .project-gallery-controls { position:absolute; right:var(--ui-space-3); bottom:var(--ui-space-3); display:flex; align-items:center; gap:var(--ui-space-2); padding:.25rem; border-radius:999px; background:color-mix(in srgb,var(--hy-encre) 72%,transparent); color:var(--hy-beige); }
-.references-page .project-gallery-button { display:grid; place-items:center; width:2.5rem; height:2.5rem; border:0; border-radius:50%; background:transparent; color:inherit; font:inherit; font-size:1.1rem; cursor:pointer; }
+.references-page .project-gallery-button { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:0; border-radius:50%; background:transparent; color:inherit; font:inherit; font-size:1.1rem; cursor:pointer; }
 .references-page .project-gallery-button:is(:hover,:focus-visible) { background:var(--hy-beige); color:var(--hy-encre); }
 .references-page .project-gallery-count { min-width:3.2em; text-align:center; font-size:.8125rem; font-variant-numeric:tabular-nums; }
+.references-page .project-credit a { color:inherit; text-decoration:underline; text-underline-offset:.2em; }
+.references-page .project-credit a:focus-visible { outline:2px solid var(--hy-violine); outline-offset:2px; }

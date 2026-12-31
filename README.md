@@ -1,13 +1,13 @@
-# HYPHENS · prototype de site et marque
+# Site HYPHENS
 
-Prototype exploratoire du site de HYPHENS SAS (maîtrise d'œuvre d'exécution), avec la marque qui l'alimente.
+Site de HYPHENS SAS : accueil, missions, équipe, références et contact.
 
-- `site/` : le prototype (accueil, missions, équipe, références). Ouvrir `site/index.html`.
-- `brand/` : la marque, source de vérité (palettes, composants `<hyphens-logo>`, `<hyphens-mark>`, `<hyphens-icon>`, fichiers maîtres du logo). Mode d'emploi dans `brand/README.md`.
+- `site/` : les cinq pages, leurs styles, scripts et images.
+- `brand/` : la marque utilisée par le site (couleurs, police, logo et icônes).
 
-Le site est publié avec GitHub Pages ; la racine redirige vers `site/`. Les pages portent une balise `noindex` : le prototype n'est pas destiné aux moteurs de recherche.
+Le site est publié avec GitHub Pages et la racine redirige vers `site/`. Les pages portent une balise `noindex` : elles ne sont pas destinées aux moteurs de recherche pour le moment.
 
-Prototype de travail : positionnement, textes, périmètre des missions, identité visuelle et coordonnées restent à valider par HYPHENS avant toute publication officielle. Les images sont des illustrations générées et ne représentent aucune réalisation HYPHENS. Aucune référence client, aucun témoignage ni chiffre d'activité n'est présenté.
+Les photos des opérations et leurs crédits figurent dans `site/assets/references.json`. Les autres photos sont des visuels d'ambiance et ne représentent pas des opérations de HYPHENS. Textes, références et droits de diffusion restent soumis à la validation de HYPHENS avant le lancement officiel.
 
 Aperçu local, depuis la racine du dépôt :
 

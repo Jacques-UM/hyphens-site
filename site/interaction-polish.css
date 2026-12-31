@@ -218,7 +218,7 @@ html[data-header] .home-motion .site-header[data-compact] hyphens-logo { font-si
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 4'%3E%3Crect width='14' height='4' rx='2'/%3E%3Crect x='18' width='4' height='4' rx='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 /* Sur l'accueil, le trait se trace quand son libellé apparaît, puis le point suit. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .motion-pret .home-motion main [data-apparition] > .hyphen {
     clip-path: inset(0 100% 0 0);
     transition: clip-path 700ms var(--ui-ease) calc(var(--motion-delay, 0ms) + 250ms);
@@ -246,3 +246,9 @@ html[data-header] .home-motion .site-header[data-compact] hyphens-logo { font-si
   .team-page .people-hero-mark,
   .references-page .projects-hero-mark { font-size: clamp(9rem, min(52vw, 46svh), 24rem); }
 }
+
+/* Audit du 31 décembre 2026. */
+/* « Retour en haut » et le logo de l'accueil ramènent au tout début de la page. */
+.home-motion :is(#contenu, #accueil) { scroll-margin-top: var(--ui-header-height); }
+/* Le contour par défaut était rogné par la fiche. */
+.home-motion :is(.member-sheet-scroll, .project-sheet-scroll):focus-visible { outline: 2px solid var(--hy-violine); outline-offset: -4px; border-radius: inherit; }

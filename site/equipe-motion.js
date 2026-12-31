@@ -20,8 +20,8 @@
     },
     'valerie-phung': {
       name: 'Valérie Phung',
-      intro: 'Architecte DPLG (1998), diplômée du mastère en management des entreprises de construction (AMEC) de l’ESTP et du Feng Shui Chue Style, Valérie a plus de 25 ans d’expérience en project management et en ingénierie sur tout type de produits : tertiaire, centres de données, hôtellerie, immeubles de grande hauteur.',
-      career: 'Elle a dirigé Builders & Partners, société de maîtrise d’œuvre d’exécution, OPC et AMO, au service de plus de 40 clients. Elle a ensuite assuré la direction de la maîtrise d’ouvrage de la Compagnie de Phalsbourg, où elle a piloté plus de 500 000 m² de grands projets urbains, puis celle de Harvey, pour un nouveau concept hôtelier et résidentiel autour du bien-être. Elle accompagne investisseurs, promoteurs et utilisateurs de la conception à la mise en exploitation, en particulier sur les opérations complexes, en partant toujours des enjeux et des usages du client.'
+      intro: 'Architecte DPLG (1998), diplômée du mastère en management des entreprises de construction (AMEC) de l’ESTP et du Feng Shui Chue Style, Valérie a plus de 25 ans d’expérience en project management et en ingénierie sur tout type de produits : tertiaire, centres de données, hôtellerie, immeubles de grande hauteur.',
+      career: 'Elle a dirigé Builders & Partners, société de maîtrise d’œuvre d’exécution, OPC et AMO, au service de plus de 40 clients. Elle a ensuite assuré la direction de la maîtrise d’ouvrage de la Compagnie de Phalsbourg, où elle a piloté plus de 500 000 m² de grands projets urbains, puis celle de Harvey, pour un nouveau concept hôtelier et résidentiel autour du bien-être. Elle accompagne investisseurs, promoteurs et utilisateurs de la conception à la mise en exploitation, en particulier sur les opérations complexes, en partant toujours des enjeux et des usages du client.'
     },
     'elisa-charamel': {
       name: 'Elisa Charamel',
@@ -82,6 +82,9 @@
     }
     opener = card;
     savedOverflow = document.body.style.overflow;
+    // Compense la barre de défilement pour éviter un décalage de la page.
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = gap > 0 ? `${gap}px` : '';
     document.body.style.overflow = 'hidden';
     card.setAttribute('aria-expanded', 'true');
     dialog.removeAttribute('data-closing');
@@ -124,14 +127,18 @@
     event.preventDefault();
     closeMember();
   });
+  // Une sélection de texte relâchée hors de la fiche ne doit pas la fermer.
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', event => { pressedOutside = event.target === dialog; });
   dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
+    if (event.target !== dialog || !pressedOutside) return;
     const bounds = sheet.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeMember();
   });
   dialog.addEventListener('close', () => {
     dialog.removeAttribute('data-closing');
     document.body.style.overflow = savedOverflow;
+    document.body.style.paddingRight = '';
     cards.forEach(card => card.setAttribute('aria-expanded', 'false'));
     opener?.focus({ preventScroll: true });
     opener = null;

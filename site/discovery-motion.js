@@ -52,7 +52,7 @@
     section.querySelectorAll('.discovery-panel').forEach((panel, index) => panel.style.setProperty('--panel-index', index));
     if (!preference.matches) section.setAttribute('data-reveal-ready', '');
     const observer = new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) { reveal(); schedule(); }
       else { stopAnimations(); if (frame) cancelAnimationFrame(frame); frame = 0; }
     }, { threshold: .06 });

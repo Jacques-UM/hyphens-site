@@ -172,5 +172,5 @@
 }
 
 /* Chapitre 05 (21 décembre 2026) : sur deux colonnes, le cinquième lien du sommaire occupe toute la ligne. */
-@media (max-width: 1000px) and (min-width: 768px) { .missions-page .mis-index a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 1000px) and (min-width: 768px) { .missions-page .mis-index a:last-of-type:nth-child(odd) { grid-column: 1 / -1; } }
 .missions-page #autres img { object-position: center 60%; }

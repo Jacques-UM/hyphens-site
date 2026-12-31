@@ -12,18 +12,18 @@ python -m http.server 8130 --bind 127.0.0.1
 
 Ouvrir ensuite [le prototype](http://127.0.0.1:8130/site/). Le site est statique et ne nécessite aucune chaîne de compilation. Les polices sont servies localement avec les ressources de marque. La page [Aperçu de la marque](../brand/playground.html) permet de consulter les composants.
 
-## État du 14 décembre 2026
+## État du 31 décembre 2026
 
-Les notes datées de novembre ci-dessous sont historiques. La démo publique contrôlée porte la version du 1er décembre. Les derniers correctifs restent locaux. Jacques confirme les quatre missions, dont la coordination des études, ainsi que les trois cartes Références pour la démo. Ne jamais déposer de données privées dans le JSON public.
+Le site est en ligne sur GitHub Pages, en `noindex`. Les notes datées de novembre ci-dessous sont historiques. Ne jamais déposer de données privées dans le JSON public.
 
 ## Pages et usages
 
 - Accueil : présentation, quatre liens directs vers les missions, approche et accès à Équipe et Références.
 - [Missions](missions.html) : détail des missions proposées, dont les périmètres restent à valider.
-- [Équipe](equipe.html) : trois fiches avec portrait et une carte sans fiche.
-- [Références](references.html) : cartes d’opérations à renseigner et fiches associées. Comparer la [grille](references.html), la [liste](references.html?variante=liste) et la [mosaïque](references.html?variante=mosaique). Le champ facultatif `attribution` dans `assets/references.json` affiche « Référence de … » avec un nom validé.
-- [Contact](contact.html) : formulaire avec prévisualisation, copie et téléchargement d’un brouillon local. Les données saisies restent dans la page et aucun envoi n’est effectué.
-- Les visuels d’ambiance reprennent ceux de la démo du 18 novembre. Les photos de banque utilisées sont recensées dans `../docs/assets/image-manifest.json`.
+- [Équipe](equipe.html) : quatre fiches avec portrait, et la section Nos partenaires.
+- [Références](references.html) : quatorze opérations avec fiche, décrites dans `assets/references.json`. Comparer la [grille](references.html), la [liste](references.html?variante=liste) et la [mosaïque](references.html?variante=mosaique). Le champ facultatif `attribution` dans `assets/references.json` affiche « Référence de … » avec un nom validé.
+- [Contact](contact.html) : formulaire en trois étapes. L’envoi attend une adresse de réception dans `data-endpoint` ; d’ici là, un message l’indique et rien n’est transmis.
+- La provenance des images est recensée dans `../docs/assets/image-manifest.json`.
 
 Les anciens paramètres `palette` et `variant` sont retirés de l’adresse lors de la visite ; le réglage historique `hyphens-prototype` est supprimé du stockage local. Le contenu demeure disponible sans JavaScript, à l’exception des fonctions interactives du formulaire et des fiches. La préférence de réduction des mouvements est respectée. Les pages restent en `noindex, nofollow`.
 

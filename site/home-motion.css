@@ -151,7 +151,7 @@
 @media (max-width: 767px) {
  .home-motion .home-hero-scroll { display: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
  /* Attente de la fin de la signature : état initial du hero. */
  .hero-attente .home-motion .home-hero-kicker,
  .hero-attente .home-motion .home-hero-bottom,
